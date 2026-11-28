@@ -15,7 +15,7 @@
 | Population | Product-page visitors. Homepage visitors who never open a product are not enrolled |
 | Split | 100% of that population, 50/50 |
 | Decision rule | Ship `suggested` only above 95% with the credible interval clear of zero. Below 5%, `choose` is confirmed. Otherwise today's behaviour stays |
-| Run window | Started 05:32 IST, Friday 27 November 2026 (2026-11-27T00:02:02Z). Read at Sunday 14:00 IST |
+| Run window | Started 05:32 IST, Friday 27 November 2026 (2026-11-27T00:02:02Z). Registered read Sunday 14:00 IST. Active end 12:00 IST, Sunday 29 November (D-022) |
 
 Review without enrolling: `?internal=1&preview.size_suggestion=suggested` or `preview.size_suggestion=choose`.
 

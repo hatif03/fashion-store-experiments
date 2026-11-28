@@ -20,8 +20,10 @@ The clothing rail is the brand's signature and its most expensive component: phy
 | Secondary metrics | `piece_added` occurrence (`increase`), `checkout_started` occurrence (`increase`), `order_placed` occurrence (`increase`) and sum of `value` (`increase`) |
 | Guardrail | `engaged_visit` occurrence, should not decrease |
 | Run window | Started 04:22 IST, Friday 27 Nov 2026 (Flagsmith `started_at` 2026-11-26T22:52:35Z). Ahead of the 19:00 target, recorded in [D-015](../DECISIONS.md). Minimum 24 hours, so the first snapshot that can decide it is 04:22 IST, Saturday 28 Nov |
-| Stopping rule | At the first 6-hourly snapshot after 24 hours where the trust checks pass and the grid's chance to beat the rail is above 95% or below 5%. Otherwise at a hard stop of Sat 28 Nov, 22:00 IST |
+| Stopping rule | At the first 6-hourly snapshot after 24 hours where the trust checks pass and the grid's chance to beat the rail is above 95% or below 5%. Otherwise at a hard stop of Sat 28 Nov, 22:00 IST. This is the rule as registered at launch |
 | Decision rule | Ship the grid only above 95% with a credible interval clear of zero. Below 5%, the rail is confirmed. In between, inconclusive, and the rail stays |
+
+The registered hard stop above is the launch record. At 20:58 IST on Saturday 28 November, before that stop, [D-022](../DECISIONS.md) set the active end of this experiment and of EXP-002 to EXP-005 to 12:00 IST on Sunday 29 November. No snapshot before that time ships a winner.
 
 ## Why this metric
 
@@ -95,6 +97,7 @@ Snapshots every ~6 hours: identities per version, primary metric per version, ch
 | Time (IST) | Rail ids | Grid ids | Rail rate | Grid rate | Chance grid wins | SRM | Notes |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | Fri 27 Nov, 04:22 | — | — | — | — | — | — | Started. Excluded visitor `1ff52a21-8c37-483f-bd3b-8a4636188964` (our browser, before the start, no exposure). |
+| Sat 28 Nov, 20:43 | 70 | 44 | 14/70 | 18/44 | blank | blank | Flagsmith exposures. The event log's kept visits were 21 rail and 20 grid. Grid is under the floor of 50. Not a decision. D-022 then moved the end to Sun 29 Nov, 12:00 IST. |
 
 ## Results
 

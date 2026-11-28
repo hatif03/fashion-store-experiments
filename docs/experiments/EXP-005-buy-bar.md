@@ -15,7 +15,7 @@
 | Population | Phone product-page visitors who scroll the panel away. This may stay under 50 per version. Then Flagsmith shows nothing, the event log supplies the rate, and no winner is called |
 | Split | 100% of that population, 50/50 |
 | Decision rule | Ship `adds` only above 95% with the credible interval clear of zero, and only with 50 people per version. Otherwise the bar keeps scrolling back |
-| Run window | Started 05:32 IST, Friday 27 November 2026 (2026-11-27T00:02:07Z). Read at Sunday 14:00 IST |
+| Run window | Started 05:32 IST, Friday 27 November 2026 (2026-11-27T00:02:07Z). Registered read Sunday 14:00 IST. Active end 12:00 IST, Sunday 29 November (D-022) |
 
 An add from the panel, before the bar appears, counts for EXP-002 only. An add from the bar counts for EXP-002 and EXP-005.
 

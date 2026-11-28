@@ -36,7 +36,7 @@ One link per channel, so the live page can show where people came from. Add a ro
 | daily.dev | Sat, submit the dev.to post | https://stillform-sepia.vercel.app/?utm_source=dailydev&utm_medium=post&utm_campaign=togglewars |
 | Show HN | Sat, about 19:30 IST | https://stillform-sepia.vercel.app/?utm_source=hackernews&utm_medium=post&utm_campaign=togglewars |
 
-A second pass on Sunday morning, on X and the two Discords, can point at the live map as well as the store: https://stillform-sepia.vercel.app/live
+A second pass on Sunday morning, before the experiments end at 12:00 IST, on X and the two Discords, can point at the live map as well as the store: https://stillform-sepia.vercel.app/live
 
 ## Where a visit actually comes from
 

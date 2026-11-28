@@ -16,7 +16,7 @@
 | Population | Product-page visitors who stay 8 seconds |
 | Split | 100% of that population, 50/50 |
 | Decision rule | Ship `speaks` only above 95% with the credible interval clear of zero. Otherwise the button stays silent |
-| Run window | Started 05:32 IST, Friday 27 November 2026 (2026-11-27T00:02:06Z). Read at Sunday 14:00 IST |
+| Run window | Started 05:32 IST, Friday 27 November 2026 (2026-11-27T00:02:06Z). Registered read Sunday 14:00 IST. Active end 12:00 IST, Sunday 29 November (D-022) |
 
 Review without enrolling: `?internal=1&preview.associate_greeting=speaks`. The preview opens at once, without the 8 second wait.
 

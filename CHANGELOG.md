@@ -2,8 +2,13 @@
 
 Every change to the store, newest first. Experiment runs and decisions are in `docs/experiments/` and `docs/DECISIONS.md`.
 
+## 2026-11-29
+
+- Described the five running Flagsmith experiments, and the problem they answer, in the README, with the visit card from 00:48 IST.
+
 ## 2026-11-28
 
+- Moved the end of all five experiments to 12:00 IST on Sunday 29 November, before EXP-001's registered 22:00 IST stop on Saturday. Hypotheses, splits and deciding metrics are unchanged. See D-022.
 - Fixed three things visitors reported overnight. Add to bag now reads "Added" and ignores a second tap for a moment, so one tap is one piece. The associate greeting opens once per visit instead of on every piece, closes on the way to checkout, and keeps its question with the reply it belongs to. Pieces that never turn on hover have no back photograph; that is unchanged.
 
 ## 2026-11-27

@@ -21,8 +21,8 @@ Track 1 is judged on one experiment done well: a clear hypothesis, versions behi
 | Fri daytime | 2. Store features | Demo checkout, then the optional features below if time allows |
 | Fri daytime | 3. Catalogue | New pieces and colourways live, rail lineup frozen |
 | Done 04:22, Fri 27 Nov | 4. Launch | Deployed at https://stillform-sepia.vercel.app, events seen on QA and in the production event log, EXP-001 started, store frozen |
-| Fri night to Sun 14:00 | 5. Run | Traffic rounds, snapshots, the five experiments in [`experiments/FOUR-EXPERIMENTS.md`](experiments/FOUR-EXPERIMENTS.md). EXP-002 to EXP-005 start before the posts and do not change the homepage hero |
-| Sun 14:00–18:00 | 6. Results | Scorecards read, frequentist cross-check, winner rolled out on the same flag, write-up, demo video, submission |
+| Fri night to Sun 12:00 | 5. Run | Traffic rounds, snapshots, the five experiments in [`experiments/FOUR-EXPERIMENTS.md`](experiments/FOUR-EXPERIMENTS.md). EXP-002 to EXP-005 start before the posts and do not change the homepage hero. All five end at 12:00 IST on Sunday 29 November (D-022) |
+| Sun 12:00–18:00 | 6. Results | Scorecards read, frequentist cross-check, winner rolled out on the same flag, write-up, demo video, submission by 20:00 |
 
 ## Store changes
 
@@ -85,7 +85,7 @@ Real visits to the deployed showroom, https://stillform-sepia.vercel.app. Every 
 | --- | --- |
 | Fri evening | WeMakeDevs and Flagsmith Discords, X (tag @flagsmith and @WeMakeDevs), LinkedIn, trading test visits with other hackers |
 | Sat | r/webdev Showoff Saturday (Saturdays only), r/SideProject, Peerlist, a dev.to post, daily.dev, Show HN around 19:30 |
-| Sun morning | A reminder round |
+| Sun morning, before 12:00 | A reminder round. The experiments end at noon |
 
 Backup: if either version of a running experiment is below Flagsmith's floor (50 identities and 5 conversions) by Sunday 10:00, scripted traffic runs in a separate Flagsmith environment and is disclosed in the write-up. It is never mixed into the production results.
 
