@@ -1,6 +1,6 @@
 # EXP-004: The associate speaks first
 
-**Status:** ended, inconclusive. The associate stays silent. Production experiment 856 was completed at 13:41 IST on Sunday 29 November 2026 with `rollout_decision: control`. The result is [D-023](../DECISIONS.md).
+**Status:** ended. Flagsmith: collecting data. The associate stays silent. Both sides were under 50 people, and the silent side sent no messages, under the floor of 5. Production experiment 856 was completed at 13:41 IST on Sunday 29 November 2026 with `rollout_decision: control`. The result is [D-023](../DECISIONS.md).
 
 ## Pre-registration
 
@@ -49,4 +49,4 @@ The event log through noon kept 8 people on silent, with 0 messages, and 13 on s
 
 ## Decision
 
-Inconclusive. The associate stays silent. Experiment 856 was completed at 13:41 IST with `rollout_decision: control`. The flag serves `silent`. QA experiment 848 was completed on the control at the same time.
+Collecting data. Flagsmith showed no decision: under 50 people a side, and under 5 messages on the silent side. The associate stays silent. Experiment 856 was completed at 13:41 IST with `rollout_decision: control`. The flag serves `silent`. QA experiment 848 was completed on the control at the same time.

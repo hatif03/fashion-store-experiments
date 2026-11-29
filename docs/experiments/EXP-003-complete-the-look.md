@@ -1,6 +1,6 @@
 # EXP-003: Complete the look
 
-**Status:** ended, inconclusive. The companion block stayed. Production experiment 855 was completed at 13:41 IST on Sunday 29 November 2026 with `rollout_decision: control`. The result is [D-023](../DECISIONS.md).
+**Status:** ended. Flagsmith: collecting data. The companion block stayed. Both sides were under 50 people, so the scorecard showed no chance and no interval. Production experiment 855 was completed at 13:41 IST on Sunday 29 November 2026 with `rollout_decision: control`. The result is [D-023](../DECISIONS.md).
 
 ## Pre-registration
 
@@ -46,4 +46,4 @@ The event log through noon kept 19 people on shown, with 33 product views (mean 
 
 ## Decision
 
-Inconclusive. The block stays. Experiment 855 was completed at 13:41 IST with `rollout_decision: control`. The flag serves `shown`. QA experiment 847 was completed on the control at the same time.
+Collecting data, which is Flagsmith withholding a figure under 50 people a side. The direction matches the hypothesis and the sample cannot decide it. The block stays. Experiment 855 was completed at 13:41 IST with `rollout_decision: control`. The flag serves `shown`. QA experiment 847 was completed on the control at the same time.

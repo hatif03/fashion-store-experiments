@@ -10,7 +10,7 @@ A luxury fashion store built around an interactive clothing rail: a storefront, 
 
 ## The experiment
 
-The public showroom is [stillform-sepia.vercel.app](https://stillform-sepia.vercel.app). Checkout there is a demo: nothing is charged and no personal details are asked. Five Flagsmith experiments ran on it from Friday 27 November and were ended at **13:41 IST on Sunday 29 November 2026**. None of the variations cleared the rule written before the traffic arrived, so each flag now serves today's page. The full numbers are in [D-023](docs/DECISIONS.md) and in each file under [`docs/experiments/`](docs/experiments/). The visit map is [stillform-sepia.vercel.app/live](https://stillform-sepia.vercel.app/live). That page carries the five results, the version that shipped, and where the visits came from.
+The public showroom is [stillform-sepia.vercel.app](https://stillform-sepia.vercel.app). Checkout there is a demo: nothing is charged and no personal details are asked. Five Flagsmith experiments ran on it from Friday 27 November and were ended at **13:41 IST on Sunday 29 November 2026**. The homepage came back inconclusive: a 96.3% chance whose interval still crossed zero. The other four were still collecting data, under 50 people a side. Each flag now serves today's page. The full numbers are in [D-023](docs/DECISIONS.md) and in each file under [`docs/experiments/`](docs/experiments/). The visit map is [stillform-sepia.vercel.app/live](https://stillform-sepia.vercel.app/live). That page carries the five results, the version that shipped, and where the visits came from.
 
 ![STILLFORM share card: the five tests ended on today's page, with the visit map as of 14:29 IST on 29 November 2026](docs/share/stillform-share-card.jpg)
 
@@ -43,15 +43,21 @@ The associate preview opens at once. On the live store it waits 8 seconds, and o
 
 ### The result
 
-A variation shipped only above a 95% chance to beat today's page, with the 95% interval clear of zero. Below 5%, today's page would have been confirmed. In between, the result is inconclusive and today's page stays. Under 50 people on a side, or under 5 conversions for an occurrence metric, Flagsmith withholds a decision. The scorecard below was refreshed at 13:36 IST, about ninety minutes after the registered noon stop. That extra time did not clear the homepage interval, and the other four were still under the floor. The experiments were ended at 13:41 IST with `rollout_decision: control`.
+A variation ships only above a 95% chance to beat today's page, with the 95% interval clear of zero. Below 5%, today's page is confirmed. Flagsmith prints two different labels, and the table uses those words.
 
-| | Deciding event | Flagsmith, control | Flagsmith, variation | What the rule said |
+**Inconclusive** is a result Flagsmith has computed, whose 95% interval still crosses zero. The homepage is that result. The grid's chance is 96.3%, past the line where Flagsmith can recommend a rollout, and the interval for the lift runs from −9% to +195%. The rule written before the traffic needs the chance and the interval together. The interval includes zero, so the grid stays off the site.
+
+**Collecting data** is the scorecard while either side has fewer than 50 people, or fewer than 5 conversions on an occurrence metric. Flagsmith then shows no chance and no interval. Size, Complete the look, the associate and the phone bar are in that state. Today's page stays because there is no decision to ship.
+
+The scorecard below was refreshed at 13:36 IST, about ninety minutes after the registered noon stop. That extra time did not clear the homepage interval, and the other four were still collecting data. The experiments were ended at 13:41 IST with `rollout_decision: control`.
+
+| | Deciding event | Flagsmith, control | Flagsmith, variation | What Flagsmith showed |
 | --- | --- | --- | --- | --- |
-| EXP-001 Homepage | Opened a piece | Rail 17 of 82 (21%) | Grid 24 of 60 (40%). Chance 96.3%. Interval for the relative lift −9% to +195% | Inconclusive. The chance clears 95% and the interval includes zero, so the grid stays off the site |
-| EXP-002 Size | Added the piece | Choose 5 of 22 | Suggested 6 of 20 | Inconclusive. Under 50 a side. Choose stays |
-| EXP-003 Complete the look | Pieces opened | Shown, 35 views across 24 people (1.46) | Hidden, 21 views across 18 people (1.17) | Inconclusive. Under 50 a side. The block stays |
-| EXP-004 Associate | Sent a message | Silent, 0 of 9 | Speaks, 5 of 14 | Inconclusive. Under 50 a side, and the silent side is under 5 messages. The button stays quiet |
-| EXP-005 Phone bar | Added the piece | Return, 1 of 5 | Adds, 1 of 2 | Inconclusive. Under 50 a side. The bar still scrolls back |
+| EXP-001 Homepage | Opened a piece | Rail 17 of 82 (21%) | Grid 24 of 60 (40%). Chance 96.3%. Interval for the relative lift −9% to +195% | Inconclusive. The chance can raise a rollout banner, and the interval crosses zero, so the grid stays off the site |
+| EXP-002 Size | Added the piece | Choose 5 of 22 | Suggested 6 of 20 | Collecting data. 22 and 20 people. Choose stays |
+| EXP-003 Complete the look | Pieces opened | Shown, 35 views across 24 people (1.46) | Hidden, 21 views across 18 people (1.17) | Collecting data. 24 and 18 people. The block stays |
+| EXP-004 Associate | Sent a message | Silent, 0 of 9 | Speaks, 5 of 14 | Collecting data. 9 and 14 people, and the silent side is under 5 messages. The button stays quiet |
+| EXP-005 Phone bar | Added the piece | Return, 1 of 5 | Adds, 1 of 2 | Collecting data. 5 and 2 people. The bar still scrolls back |
 
 The event log through noon kept 25 rail visits, 16 of whom opened a piece, and 28 grid visits, 24 of whom did. By 14:29 IST that log showed 27 rail visits, 17 of whom opened a piece, and the same 28 grid visits, 24 of whom did. Fisher's exact test is p = 0.11 on the noon table and p = 0.068 on the later one. On Flagsmith's larger exposure table it is p = 0.015. The p-value does not change the rule. The cross-check for the other four is in each experiment file. A disclosed run of 40 scripted identities stayed in the QA environment (D-021) and is not this result.
 
@@ -93,7 +99,7 @@ A clothing store decides its most expensive pages by taste. The homepage is the 
 
 The way to answer it is a controlled test. Today's page is the control. One change is the variation. Visitors are split at random, over the same days, and the metric is named before anyone looks. A homepage, a collection layout, a product page, an add-to-bag control, and a block that might be better removed are the pages closest to a purchase, which is where a test of this length can still see something. Revenue per visitor is the number a real shop would use. This checkout charges nothing, so an order is intent, and one coat would swing a sum. Each test therefore decides on the early action that page exists to cause. Orders stay on the scorecard as a guardrail.
 
-STILLFORM is that store, built so the decision can be run rather than debated. Each choice sat behind its own Flagsmith flag. The flag's own value is today's behaviour. One variation key was the change. Everyone who reached that part of the page was enrolled, split evenly. A version ships only when its chance to beat the control is above 95% and the 95% interval is clear of zero. Below 5%, today's behaviour is confirmed. In between, the result is inconclusive and today's behaviour stays. At 13:41 IST on Sunday 29 November the experiments were ended, and each flag was set back to today's page, because no variation cleared that rule.
+STILLFORM is that store, built so the decision can be run rather than debated. Each choice sat behind its own Flagsmith flag. The flag's own value is today's behaviour. One variation key was the change. Everyone who reached that part of the page was enrolled, split evenly. A version ships only when its chance to beat the control is above 95% and the 95% interval is clear of zero. Below 5%, today's behaviour is confirmed. An interval that still crosses zero is what Flagsmith calls inconclusive. Fewer than 50 people on a side, or fewer than 5 conversions, is what it calls collecting data: no chance, no interval. At 13:41 IST on Sunday 29 November the experiments were ended, and each flag was set back to today's page. The homepage was inconclusive. The other four were still collecting data.
 
 ### What each test is for
 

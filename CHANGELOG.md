@@ -4,6 +4,7 @@ Every change to the store, newest first. Experiment runs and decisions are in `d
 
 ## 2026-11-29
 
+- Named Flagsmith's two result labels wherever a result is stated. Inconclusive is the homepage: a 96.3% chance whose interval still crosses zero. Collecting data is the other four, which were under 50 people a side, so the scorecard showed no figure. Today's page stays in both cases.
 - Added the posts and chats that brought people to the store. Cropped screenshots of X, Reddit, Discord and WhatsApp sit in the README and on the live page, under how the visits arrived. The WhatsApp crop is the outgoing message only.
 - The live page now tells the five results: what was tested, what Flagsmith decided, which version shipped, and where the visits came from. Both versions of each flag stay open from that page.
 - Refreshed the visit log after the close. Distinct visitors are still 96. The homepage log now has 27 rail visits, 17 of whom opened a piece, beside 28 grid visits, 24 of whom did. The live page says the tests have ended.

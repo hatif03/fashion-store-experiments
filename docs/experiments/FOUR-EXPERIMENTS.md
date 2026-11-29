@@ -1,6 +1,6 @@
 # Five experiments
 
-Ended. All five ran in production and were completed at 13:41 IST on Sunday 29 November 2026, each on its control (D-023). EXP-001 started at 04:22 IST. EXP-002 to EXP-005 started at 05:32 IST, Friday 27 November 2026. The homepage hero was not changed. A scripted run of 40 identities on the afternoon of 27 November went to the QA environment only and is not a result (D-021). Production took real visits. None of the variations cleared the decision rule, so the shipped store is today's page on every flag.
+Ended. All five ran in production and were completed at 13:41 IST on Sunday 29 November 2026, each on its control (D-023). EXP-001 started at 04:22 IST. EXP-002 to EXP-005 started at 05:32 IST, Friday 27 November 2026. The homepage hero was not changed. A scripted run of 40 identities on the afternoon of 27 November went to the QA environment only and is not a result (D-021). Production took real visits. The homepage is inconclusive: the interval crossed zero. The other four were still collecting data. The shipped store is today's page on every flag.
 
 Each experiment is one feature, one flag, one primary metric. Five flags can run at once: Flagsmith allows one active experiment per flag, not one per project. The same visitor id is used everywhere, so a person can be in all five. Assignment is independent. That keeps each comparison fair, and it adds noise, which the power section accounts for.
 
@@ -50,7 +50,7 @@ Planning assumption, not a forecast: a few hundred homepage visitors by Sunday 1
 - Multivariate flag. The flag's own value is the control, which is today's behaviour. One variation key.
 - 100% of people who reach the feature, split 50/50. Not changed after start.
 - Expected direction `increase` means more of the deciding event is better. The hypothesis says which version we think will do that.
-- Ship the variation only above 95% chance to beat control, with the 95% credible interval clear of zero. Below 5%, the control is confirmed. In between, inconclusive, and today's behaviour stays.
+- Ship the variation only above 95% chance to beat control, with the 95% credible interval clear of zero. Below 5%, the control is confirmed. An interval that still crosses zero is inconclusive, even when the chance is already above 95%. Under 50 identities a side, or under 5 conversions, Flagsmith says collecting data and shows no figure. In both states today's behaviour stays.
 - Guardrails on every experiment: `engaged_visit` should not decrease, `order_placed` sum should not decrease. A winner that fails a guardrail is not shipped.
 - Our browsers stay on `?internal=1`. Reviewers use `?preview=<value>` with that flag.
 - QA first. Production experiments are created only when the code is already deployed, then started. Creating one publishes its split before the start.
@@ -60,7 +60,7 @@ Planning assumption, not a forecast: a few hundred homepage visitors by Sunday 1
 
 ## EXP-001. Homepage merchandising
 
-Ran from 04:22 IST, Friday 27 November, and ended inconclusive on the rail (D-023). Full pre-registration and the result: [EXP-001-homepage-merchandising.md](EXP-001-homepage-merchandising.md).
+Ran from 04:22 IST, Friday 27 November, and ended inconclusive on the rail: chance 96.3%, interval from −9% to +195% (D-023). Full pre-registration and the result: [EXP-001-homepage-merchandising.md](EXP-001-homepage-merchandising.md).
 
 | | |
 | --- | --- |

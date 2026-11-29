@@ -1,6 +1,6 @@
 # EXP-005: The phone buy bar adds
 
-**Status:** ended, inconclusive. The bar still scrolls back to the sizes. Production experiment 857 was completed at 13:41 IST on Sunday 29 November 2026 with `rollout_decision: control`. The result is [D-023](../DECISIONS.md).
+**Status:** ended. Flagsmith: collecting data. The bar still scrolls back to the sizes. Five people and two people, so the scorecard showed no chance and no interval. Production experiment 857 was completed at 13:41 IST on Sunday 29 November 2026 with `rollout_decision: control`. The result is [D-023](../DECISIONS.md).
 
 ## Pre-registration
 
@@ -50,4 +50,4 @@ The event log through noon kept 4 people on return, 1 of whom added the piece, a
 
 ## Decision
 
-Inconclusive. The bar keeps scrolling back. Experiment 857 was completed at 13:41 IST with `rollout_decision: control`. The flag serves `return`. QA experiment 849 was completed on the control at the same time. A winner was never going to be called from a sample this small, and the pre-registration said so.
+Collecting data, which is Flagsmith withholding a figure under 50 people a side. The bar keeps scrolling back. Experiment 857 was completed at 13:41 IST with `rollout_decision: control`. The flag serves `return`. QA experiment 849 was completed on the control at the same time. A winner was never going to be called from a sample this small, and the pre-registration said so.

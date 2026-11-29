@@ -35,7 +35,7 @@ const EXPERIMENTS: ExperimentRecord[] = [
     field: "viewers",
     counted: "opened a piece",
     shipped: "The rail stayed.",
-    decision: "Flagsmith counted 17 of 82 people on the rail and 24 of 60 on the grid. The chance the grid was ahead was 96.3%. The 95% interval for the lift ran from −9% to +195%, so it included zero. The grid stayed off the site.",
+    decision: "Flagsmith calls this inconclusive. It counted 17 of 82 people on the rail and 24 of 60 on the grid. The chance the grid was ahead was 96.3%, high enough to raise a rollout banner, and the 95% interval for the lift ran from −9% to +195%. The interval includes zero, so the grid stayed off the site.",
   },
   {
     id: "EXP-002",
@@ -47,7 +47,7 @@ const EXPERIMENTS: ExperimentRecord[] = [
     field: "adders",
     counted: "added the piece",
     shipped: "Choose your own size stayed.",
-    decision: "Flagsmith counted 5 adds out of 22 people who chose their own size, and 6 out of 20 who started on a suggestion. Both sides were under 50 people, so it withheld a decision.",
+    decision: "Flagsmith says collecting data. It counted 5 adds out of 22 people who chose their own size, and 6 out of 20 who started on a suggestion. Both sides were under 50 people, so it showed no chance and no interval.",
   },
   {
     id: "EXP-003",
@@ -60,7 +60,7 @@ const EXPERIMENTS: ExperimentRecord[] = [
     counted: "pieces opened",
     mean: true,
     shipped: "The block stayed.",
-    decision: "Shown opened 35 pieces across 24 people. Hidden opened 21 across 18. That is the direction the hypothesis expected, and both sides were under 50 people, so the block stayed.",
+    decision: "Flagsmith says collecting data. Shown opened 35 pieces across 24 people. Hidden opened 21 across 18. That is the direction the hypothesis expected. Both sides were under 50 people, so it showed no chance and no interval, and the block stayed.",
   },
   {
     id: "EXP-004",
@@ -72,7 +72,7 @@ const EXPERIMENTS: ExperimentRecord[] = [
     field: "repliers",
     counted: "sent a message",
     shipped: "The associate stays quiet.",
-    decision: "Silent sent no messages out of 9 people. Speaks sent 5 out of 14. The rule needed 5 messages on both sides before a winner could be called.",
+    decision: "Flagsmith says collecting data. Silent sent no messages out of 9 people. Speaks sent 5 out of 14. Under 50 people a side, and under 5 messages on the silent side, so it showed no chance and no interval.",
     note: "A preview opens at once. On the store, the line waits 8 seconds, and only on the first product page of a visit.",
   },
   {
@@ -85,7 +85,7 @@ const EXPERIMENTS: ExperimentRecord[] = [
     field: "adders",
     counted: "added the piece",
     shipped: "The bar still scrolls back.",
-    decision: "The bar that scrolls back added 1 piece out of 5 people. The bar that adds added 1 out of 2. Both sides were far under 50 people.",
+    decision: "Flagsmith says collecting data. The bar that scrolls back added 1 piece out of 5 people. The bar that adds added 1 out of 2. Both sides were far under 50 people, so it showed no chance and no interval.",
     note: "The bar appears on a narrow window, after the purchase panel has scrolled away. It never invents a size.",
   },
 ];
@@ -112,10 +112,10 @@ export function HackathonRecord() {
         </div>
         <div className="max-w-[52ch] self-end text-[14px] leading-relaxed text-muted-foreground md:col-span-5">
           <p>
-            Five decisions a shop usually ships by taste each sat behind one Flagsmith flag. Today's page was the control. One change was the variation. Everyone who reached that part of the page was split evenly. A version shipped only when its chance to beat today's page was above 95% and the 95% interval was clear of zero. Under 50 people on a side, Flagsmith withheld a decision.
+            Five decisions a shop usually ships by taste each sat behind one Flagsmith flag. Today's page was the control. One change was the variation. Everyone who reached that part of the page was split evenly. A version shipped only when its chance to beat today's page was above 95% and the 95% interval was clear of zero.
           </p>
           <p className="mt-3">
-            The tests ended at 13:41 IST on Sunday 29 November. None of the variations cleared the rule, so the store is today's page. Both versions of each flag are still open. These links mark the browser internal, so a look stays out of the log.
+            Flagsmith has two labels for a result that does not ship. Inconclusive means it computed a chance and the 95% interval still crosses zero. That is the homepage: 96.3%, with the interval running through zero, so the rollout banner was not enough. Collecting data means a side is under 50 people, or under 5 conversions, and Flagsmith shows no chance and no interval. That is the other four. The tests ended at 13:41 IST on Sunday 29 November. The store is today's page. Both versions of each flag are still open. These links mark the browser internal, so a look stays out of the log.
           </p>
           <p className="mt-4">
             <Link to="/?internal=1" className="link-draw text-foreground">

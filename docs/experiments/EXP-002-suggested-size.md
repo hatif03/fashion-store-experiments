@@ -1,6 +1,6 @@
 # EXP-002: A suggested size
 
-**Status:** ended, inconclusive. Choose-your-own-size shipped. Production experiment 854 was completed at 13:41 IST on Sunday 29 November 2026 with `rollout_decision: control`. The result is [D-023](../DECISIONS.md).
+**Status:** ended. Flagsmith: collecting data. Choose-your-own-size shipped. Both sides were under 50 people, so the scorecard showed no chance and no interval. Production experiment 854 was completed at 13:41 IST on Sunday 29 November 2026 with `rollout_decision: control`. The result is [D-023](../DECISIONS.md).
 
 ## Pre-registration
 
@@ -48,4 +48,4 @@ The event log through noon kept 19 people on choose, 5 of whom added the piece, 
 
 ## Decision
 
-Inconclusive. Suggested does not ship. Experiment 854 was completed at 13:41 IST with `rollout_decision: control`. The flag serves `choose`. QA experiment 846 was completed on the control at the same time.
+Collecting data, which is Flagsmith withholding a figure under 50 people a side. Suggested does not ship. Experiment 854 was completed at 13:41 IST with `rollout_decision: control`. The flag serves `choose`. QA experiment 846 was completed on the control at the same time.

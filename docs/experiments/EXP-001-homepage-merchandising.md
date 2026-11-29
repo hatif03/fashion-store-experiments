@@ -1,6 +1,6 @@
 # EXP-001: Homepage merchandising, rail vs grid
 
-**Status:** ended, inconclusive. The rail shipped. Production experiment 790 was completed at 13:41 IST on Sunday 29 November 2026 with `rollout_decision: control`. The pre-registration below is the launch record and is unchanged. The result is [D-023](../DECISIONS.md).
+**Status:** ended. Flagsmith: inconclusive. The rail shipped. The chance was 96.3% and the interval crossed zero. Production experiment 790 was completed at 13:41 IST on Sunday 29 November 2026 with `rollout_decision: control`. The pre-registration below is the launch record and is unchanged. The result is [D-023](../DECISIONS.md).
 
 ## Question
 
@@ -123,4 +123,4 @@ Fisher's exact test on the Flagsmith table (24 of 60 against 17 of 82) is p = 0.
 
 ## Decision
 
-Inconclusive. The chance is above 95% and the interval includes zero, so the grid does not ship. The rail stays. Experiment 790 was completed at 13:41 IST with `rollout_decision: control`. The production flag now serves `rail` with reason `STATIC`. QA experiment 789 was completed on the control at the same time. The QA simulation in D-021 is not part of this result.
+Inconclusive. Flagsmith computed this one. The chance is 96.3%, above the line where a rollout banner can appear, and the 95% interval runs from −9% to +195%, so it includes zero. The rule needs both. The grid does not ship. The rail stays. Experiment 790 was completed at 13:41 IST with `rollout_decision: control`. The production flag now serves `rail` with reason `STATIC`. QA experiment 789 was completed on the control at the same time. The QA simulation in D-021 is not part of this result.
