@@ -111,7 +111,9 @@ The deciding metric is `product_viewed`, occurrence.
 | Rail, control | 82 | 17 | 20.7% |
 | Grid | 60 | 24 | 40.0% |
 
-Chance the grid beats the rail: 96.3%. Relative lift: +93%. The 95% credible interval for that lift runs from −9% to +195%. Flagsmith reported no sample-ratio figure. The split is 82 against 60. When the control is the unkeyed remainder, Flagsmith skips that check, so a missing figure is not a clean split.
+Chance the grid beats the rail: 96.3%. Relative lift: +93%. The 95% credible interval for that lift runs from −9% to +195%. The dashboard prints the chance as 96% and the interval as [−9.0%, 194.9%], and the banner says to consider rolling the grid out. Flagsmith reported no sample-ratio figure. The split on this table is 82 against 60. The exposure chart at 08:11 UTC labels the rail 82 (57%) and the grid 61 (43%). When the control is the unkeyed remainder, Flagsmith skips the sample-ratio check, so a missing figure is not a clean split.
+
+![Flagsmith homepage scorecard, with the 96% banner, the interval, and the exposure chart](../../public/scorecards/homepage.jpg)
 
 Every other metric on the same 82 and 60 people also failed the rule. Add to bag was 11 against 8 (chance 49%). Checkout started was 7 against 6 (chance 61%). Engaged visits were 24 against 26 (chance 92%). Revenue per visitor was $595 against $830 (chance 71%). Product views as a count were 29 against 40 (chance 89%). Each of those intervals includes zero. Orders as an occurrence were 2 against 6, and Flagsmith showed no interval because the rail had fewer than 5 orders.
 

@@ -22,6 +22,8 @@ interface ExperimentRecord {
   shipped: string;
   decision: string;
   note?: string;
+  scorecard: string;
+  scorecardAlt: string;
 }
 
 const EXPERIMENTS: ExperimentRecord[] = [
@@ -35,7 +37,9 @@ const EXPERIMENTS: ExperimentRecord[] = [
     field: "viewers",
     counted: "opened a piece",
     shipped: "The rail stayed.",
-    decision: "Flagsmith calls this inconclusive. It counted 17 of 82 people on the rail and 24 of 60 on the grid. The chance the grid was ahead was 96.3%, high enough to raise a rollout banner, and the 95% interval for the lift ran from −9% to +195%. The interval includes zero, so the grid stayed off the site.",
+    decision: "Flagsmith calls this inconclusive. It counted 17 of 82 people on the rail and 24 of 60 on the grid. The chance the grid was ahead was 96.3%, which the dashboard rounds to 96% and offers as a rollout. The interval on that table is −9.0% to 194.9%, so it includes zero, and the rail stayed. The exposure chart labels the rail 82 (57%) and the grid 61 (43%).",
+    scorecard: "/scorecards/homepage.jpg",
+    scorecardAlt: "Flagsmith homepage scorecard. The banner says 96% and suggests rolling out the grid. The interval runs from −9.0% to 194.9%. The exposure chart shows 82 against 61.",
   },
   {
     id: "EXP-002",
@@ -47,7 +51,9 @@ const EXPERIMENTS: ExperimentRecord[] = [
     field: "adders",
     counted: "added the piece",
     shipped: "Choose your own size stayed.",
-    decision: "Flagsmith says collecting data. It counted 5 adds out of 22 people who chose their own size, and 6 out of 20 who started on a suggestion. Both sides were under 50 people, so it showed no chance and no interval.",
+    decision: "Flagsmith says collecting data. It counted 5 adds out of 22 people who chose their own size, and 6 out of 20 who started on a suggestion. Both sides were under 50 people, so it showed no chance and no interval. The exposure chart is 22 (52%) and 20 (48%).",
+    scorecard: "/scorecards/suggested-size.jpg",
+    scorecardAlt: "Flagsmith scorecard for the suggested size, still collecting data, with 22 and 20 exposures.",
   },
   {
     id: "EXP-003",
@@ -60,7 +66,9 @@ const EXPERIMENTS: ExperimentRecord[] = [
     counted: "pieces opened",
     mean: true,
     shipped: "The block stayed.",
-    decision: "Flagsmith says collecting data. Shown opened 35 pieces across 24 people. Hidden opened 21 across 18. That is the direction the hypothesis expected. Both sides were under 50 people, so it showed no chance and no interval, and the block stayed.",
+    decision: "Flagsmith says collecting data. Shown opened 35 pieces across 24 people. Hidden opened 21 across 18. That is the direction the hypothesis expected. Both sides were under 50 people, so it showed no chance and no interval, and the block stayed. The exposure chart is 24 (57%) and 18 (43%).",
+    scorecard: "/scorecards/complete-the-look.jpg",
+    scorecardAlt: "Flagsmith scorecard for Complete the look, still collecting data, with 24 and 18 exposures.",
   },
   {
     id: "EXP-004",
@@ -72,7 +80,9 @@ const EXPERIMENTS: ExperimentRecord[] = [
     field: "repliers",
     counted: "sent a message",
     shipped: "The associate stays quiet.",
-    decision: "Flagsmith says collecting data. Silent sent no messages out of 9 people. Speaks sent 5 out of 14. Under 50 people a side, and under 5 messages on the silent side, so it showed no chance and no interval.",
+    decision: "Flagsmith says collecting data. Silent sent no messages out of 9 people. Speaks sent 5 out of 14. Under 50 people a side, and under 5 messages on the silent side, so it showed no chance and no interval. The exposure chart is 9 (39%) and 14 (61%).",
+    scorecard: "/scorecards/associate.jpg",
+    scorecardAlt: "Flagsmith scorecard for the associate, still collecting data, with 9 and 14 exposures.",
     note: "A preview opens at once. On the store, the line waits 8 seconds, and only on the first product page of a visit.",
   },
   {
@@ -85,7 +95,9 @@ const EXPERIMENTS: ExperimentRecord[] = [
     field: "adders",
     counted: "added the piece",
     shipped: "The bar still scrolls back.",
-    decision: "Flagsmith says collecting data. The bar that scrolls back added 1 piece out of 5 people. The bar that adds added 1 out of 2. Both sides were far under 50 people, so it showed no chance and no interval.",
+    decision: "Flagsmith says collecting data. The bar that scrolls back added 1 piece out of 5 people. The bar that adds added 1 out of 2. Both sides were far under 50 people, so it showed no chance and no interval. The exposure chart is 5 (71%) and 2 (29%).",
+    scorecard: "/scorecards/buy-bar.jpg",
+    scorecardAlt: "Flagsmith scorecard for the phone bar, still collecting data, with 5 and 2 exposures.",
     note: "The bar appears on a narrow window, after the purchase panel has scrolled away. It never invents a size.",
   },
 ];
@@ -159,6 +171,9 @@ export function HackathonRecord() {
                 <p className="mt-3 text-[12px] leading-relaxed text-muted-foreground">Those counts are this log, and they keep moving. The decision is the Flagsmith read, which is fixed.</p>
                 {experiment.note && <p className="mt-3 text-[12px] leading-relaxed text-muted-foreground">{experiment.note}</p>}
               </div>
+              <figure className="lg:col-span-12">
+                <img src={experiment.scorecard} alt={experiment.scorecardAlt} className="w-full border border-border" />
+              </figure>
             </article>
           );
         })}

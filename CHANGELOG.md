@@ -4,6 +4,7 @@ Every change to the store, newest first. Experiment runs and decisions are in `d
 
 ## 2026-11-29
 
+- Added the five Flagsmith dashboards. The exposure charts, at 13:41 IST, label the homepage 82 (57%) and 61 (43%). The analysis table five minutes earlier is still the decision: 82 and 60, interval [−9.0%, 194.9%]. The other four charts are 22/20, 24/18, 9/14 and 5/2.
 - Named Flagsmith's two result labels wherever a result is stated. Inconclusive is the homepage: a 96.3% chance whose interval still crosses zero. Collecting data is the other four, which were under 50 people a side, so the scorecard showed no figure. Today's page stays in both cases.
 - Added the posts and chats that brought people to the store. Cropped screenshots of X, Reddit, Discord and WhatsApp sit in the README and on the live page, under how the visits arrived. The WhatsApp crop is the outgoing message only.
 - The live page now tells the five results: what was tested, what Flagsmith decided, which version shipped, and where the visits came from. Both versions of each flag stay open from that page.

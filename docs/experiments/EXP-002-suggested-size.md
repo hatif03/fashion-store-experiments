@@ -35,7 +35,9 @@ Review without enrolling: `?internal=1&preview.size_suggestion=suggested` or `pr
 
 ## Results
 
-Scorecard refreshed at 13:36 IST on Sunday 29 November (`as_of` 2026-11-29T08:06:15Z). The deciding metric is `piece_added`, occurrence. Flagsmith showed no decision, because neither side reached 50 identities.
+Scorecard refreshed at 13:36 IST on Sunday 29 November (`as_of` 2026-11-29T08:06:15Z). The deciding metric is `piece_added`, occurrence. Flagsmith showed no decision, because neither side reached 50 identities. The exposure chart at 08:11 UTC labels choose 22 (52%) and suggested 20 (48%).
+
+![Flagsmith scorecard for the suggested size, collecting data](../../public/scorecards/suggested-size.jpg)
 
 | Version | Identities | Added the piece |
 | --- | --- | --- |

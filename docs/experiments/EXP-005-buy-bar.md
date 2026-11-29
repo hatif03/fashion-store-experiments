@@ -37,7 +37,9 @@ Review without enrolling: `?internal=1&preview.buy_bar=adds` on a phone.
 
 ## Results
 
-Scorecard refreshed at 13:36 IST on Sunday 29 November (`as_of` 2026-11-29T08:06:42Z). The deciding metric is `piece_added`, occurrence. Flagsmith showed no decision. This population was expected to stay small: only a phone, and only once the purchase panel has scrolled away.
+Scorecard refreshed at 13:36 IST on Sunday 29 November (`as_of` 2026-11-29T08:06:42Z). The deciding metric is `piece_added`, occurrence. Flagsmith showed no decision. This population was expected to stay small: only a phone, and only once the purchase panel has scrolled away. The exposure chart at 08:11 UTC labels return 5 (71%) and adds 2 (29%).
+
+![Flagsmith scorecard for the phone bar, collecting data](../../public/scorecards/buy-bar.jpg)
 
 | Version | Identities | Added the piece |
 | --- | --- | --- |

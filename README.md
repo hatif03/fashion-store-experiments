@@ -59,6 +59,28 @@ The scorecard below was refreshed at 13:36 IST, about ninety minutes after the r
 | EXP-004 Associate | Sent a message | Silent, 0 of 9 | Speaks, 5 of 14 | Collecting data. 9 and 14 people, and the silent side is under 5 messages. The button stays quiet |
 | EXP-005 Phone bar | Added the piece | Return, 1 of 5 | Adds, 1 of 2 | Collecting data. 5 and 2 people. The bar still scrolls back |
 
+The screenshots are the production dashboards after the experiments were completed. Each exposure chart is stamped 08:11 UTC (13:41 IST). Its legend is the share of exposures. The results panel above the chart is the 13:36 IST read.
+
+| | Control on the chart | Variation on the chart | Share |
+| --- | --- | --- | --- |
+| Homepage | 82 | grid 61 | 57% / 43% |
+| Size | 22 | suggested 20 | 52% / 48% |
+| Complete the look | 24 | hidden 18 | 57% / 43% |
+| Associate | 9 | speaks 14 | 39% / 61% |
+| Phone bar | 5 | adds 2 | 71% / 29% |
+
+82 and 61 are 143 people. The analysis table five minutes earlier, which is the decision, counted 60 on the grid and 142 enrolled. The dashboard prints the chance as 96% and the interval as [−9.0%, 194.9%]. The green banner says to consider rolling the grid out. The interval includes zero, so the rail stayed, and the same page says the control was rolled out to everyone. None of the five splits is even. Flagsmith reported no sample-ratio figure, because the control is the unkeyed remainder.
+
+![Flagsmith homepage scorecard: a 96% banner, an interval from −9.0% to 194.9%, and an exposure chart of 82 against 61](public/scorecards/homepage.jpg)
+
+![Flagsmith scorecard for the suggested size, still collecting data, exposures 22 and 20](public/scorecards/suggested-size.jpg)
+
+![Flagsmith scorecard for Complete the look, still collecting data, exposures 24 and 18](public/scorecards/complete-the-look.jpg)
+
+![Flagsmith scorecard for the associate, still collecting data, exposures 9 and 14](public/scorecards/associate.jpg)
+
+![Flagsmith scorecard for the phone bar, still collecting data, exposures 5 and 2](public/scorecards/buy-bar.jpg)
+
 The event log through noon kept 25 rail visits, 16 of whom opened a piece, and 28 grid visits, 24 of whom did. By 14:29 IST that log showed 27 rail visits, 17 of whom opened a piece, and the same 28 grid visits, 24 of whom did. Fisher's exact test is p = 0.11 on the noon table and p = 0.068 on the later one. On Flagsmith's larger exposure table it is p = 0.015. The p-value does not change the rule. The cross-check for the other four is in each experiment file. A disclosed run of 40 scripted identities stayed in the QA environment (D-021) and is not this result.
 
 ### How the visits arrived

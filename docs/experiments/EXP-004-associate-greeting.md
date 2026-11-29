@@ -36,7 +36,9 @@ Review without enrolling: `?internal=1&preview.associate_greeting=speaks`. The p
 
 ## Results
 
-Scorecard refreshed at 13:36 IST on Sunday 29 November (`as_of` 2026-11-29T08:06:33Z). The deciding metric is `associate_message_sent`, occurrence. Flagsmith showed no decision. Both sides are under 50 identities, and the silent side sent no messages, which is under the floor of 5.
+Scorecard refreshed at 13:36 IST on Sunday 29 November (`as_of` 2026-11-29T08:06:33Z). The deciding metric is `associate_message_sent`, occurrence. Flagsmith showed no decision. Both sides are under 50 identities, and the silent side sent no messages, which is under the floor of 5. The exposure chart at 08:11 UTC labels silent 9 (39%) and speaks 14 (61%).
+
+![Flagsmith scorecard for the associate, collecting data](../../public/scorecards/associate.jpg)
 
 | Version | Identities | Sent a message |
 | --- | --- | --- |

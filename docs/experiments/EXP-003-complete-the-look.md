@@ -33,7 +33,9 @@ Review without enrolling: `?internal=1&preview.complete_the_look=hidden`.
 
 ## Results
 
-Scorecard refreshed at 13:36 IST on Sunday 29 November (`as_of` 2026-11-29T08:06:24Z). The deciding metric is `product_viewed`, counted per person. Flagsmith showed no decision, because neither side reached 50 identities.
+Scorecard refreshed at 13:36 IST on Sunday 29 November (`as_of` 2026-11-29T08:06:24Z). The deciding metric is `product_viewed`, counted per person. Flagsmith showed no decision, because neither side reached 50 identities. The exposure chart at 08:11 UTC labels shown 24 (57%) and hidden 18 (43%).
+
+![Flagsmith scorecard for Complete the look, collecting data](../../public/scorecards/complete-the-look.jpg)
 
 | Version | Identities | Product views | Mean |
 | --- | --- | --- | --- |
