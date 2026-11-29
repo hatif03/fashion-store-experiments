@@ -154,7 +154,8 @@ export function HackathonRecord() {
                 })}
               </div>
               <div className="lg:col-span-4">
-                <p className="text-[14px] leading-relaxed text-muted-foreground">{experiment.decision}</p>
+                <p className="text-[15px]">{experiment.shipped}</p>
+                <p className="mt-3 text-[14px] leading-relaxed text-muted-foreground">{experiment.decision}</p>
                 <p className="mt-3 text-[12px] leading-relaxed text-muted-foreground">Those counts are this log, and they keep moving. The decision is the Flagsmith read, which is fixed.</p>
                 {experiment.note && <p className="mt-3 text-[12px] leading-relaxed text-muted-foreground">{experiment.note}</p>}
               </div>
