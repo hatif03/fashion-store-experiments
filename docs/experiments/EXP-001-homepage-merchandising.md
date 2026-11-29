@@ -117,7 +117,9 @@ Every other metric on the same 82 and 60 people also failed the rule. Add to bag
 
 The event log, through 12:00 IST, kept the visits that stayed: 25 on the rail, 16 of whom opened a piece, and 28 on the grid, 24 of whom did. Converters are close to the scorecard (16 and 24 against 17 and 24). The extra Flagsmith identities are exposures that did not remain as a kept visit, mostly on the rail, which pulls the rail rate down.
 
-Fisher's exact test on the Flagsmith table (24 of 60 against 17 of 82) is p = 0.015. On the event-log table (24 of 28 against 16 of 25) it is p = 0.11. The p-value sits beside the interval and does not change the rule.
+By 14:29 IST the same log had grown a little: 27 on the rail, 17 of whom opened a piece, and 28 on the grid, 24 of whom did. Store-wide there were 96 visitors, 18 countries, 53 cities and 119 sessions, with 72 product openings and 40 adds. Distinct people were 44 who opened a piece, 20 who added one, 14 who started checkout, and 9 who placed a demo order.
+
+Fisher's exact test on the Flagsmith table (24 of 60 against 17 of 82) is p = 0.015. On the noon event-log table (24 of 28 against 16 of 25) it is p = 0.11. On the log at 14:29 IST (24 of 28 against 17 of 27) it is p = 0.068. The p-value sits beside the interval and does not change the rule.
 
 ## Decision
 

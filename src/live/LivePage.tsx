@@ -275,7 +275,7 @@ export default function LivePage() {
           <section className="flex flex-col gap-4 bg-background p-6">
             <div className="flex items-baseline justify-between gap-4">
               <h2 className="label text-muted-foreground">Five experiments</h2>
-              <span className="label text-[#e8c27a]">Running</span>
+              <span className="label text-muted-foreground">Ended</span>
             </div>
             <ul className="flex flex-col gap-3">
               {EXPERIMENTS.map((experiment) => {
@@ -302,7 +302,7 @@ export default function LivePage() {
                 );
               })}
             </ul>
-            <p className="mt-auto text-[12px] leading-relaxed text-muted-foreground">Counts from this log. Flagsmith decides, and only after the pre-registered rule. Source and device are below; Flagsmith does not slice a result by them.</p>
+            <p className="mt-auto text-[12px] leading-relaxed text-muted-foreground">Counts from this log. The tests ended at 13:41 IST and today's page shipped. Flagsmith's scorecard is the decision. This log is the cross-check, and it still shows both versions.</p>
           </section>
 
           <section className="flex min-h-[22rem] flex-col gap-4 bg-background p-6">

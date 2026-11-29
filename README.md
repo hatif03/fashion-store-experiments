@@ -12,9 +12,9 @@ A luxury fashion store built around an interactive clothing rail: a storefront, 
 
 The public showroom is [stillform-sepia.vercel.app](https://stillform-sepia.vercel.app). Checkout there is a demo: nothing is charged and no personal details are asked. Five Flagsmith experiments ran on it from Friday 27 November and were ended at **13:41 IST on Sunday 29 November 2026**. None of the variations cleared the rule written before the traffic arrived, so each flag now serves today's page. The full numbers are in [D-023](docs/DECISIONS.md) and in each file under [`docs/experiments/`](docs/experiments/). The visit map is [stillform-sepia.vercel.app/live](https://stillform-sepia.vercel.app/live).
 
-![STILLFORM share card: the five tests ended on today's page, with the visit map as of 13:57 IST on 29 November 2026](docs/share/stillform-share-card.jpg)
+![STILLFORM share card: the five tests ended on today's page, with the visit map as of 14:29 IST on 29 November 2026](docs/share/stillform-share-card.jpg)
 
-The card is the close. Each flag stayed on today's page. On the homepage the grid opened a piece for 24 of 60 people and the rail for 17 of 82. The chance the grid was ahead was 96.3%, and the interval crossed zero, so the rail stayed. Under the map is the event log at 13:57 IST: 96 visitors, 18 countries and 53 cities, then 44 who opened a piece, 20 who added one, 14 who started checkout, and 9 demo orders.
+The card is the close. Each flag stayed on today's page. On the homepage the grid opened a piece for 24 of 60 people and the rail for 17 of 82. The chance the grid was ahead was 96.3%, and the interval crossed zero, so the rail stayed. Under the map is the event log at 14:29 IST: 96 visitors, 18 countries, 53 cities and 119 sessions, then 44 people who opened a piece (72 openings), 20 who added one (40 adds), 14 who started checkout, and 9 demo orders. The homepage rows in that log are 27 rail visits, 17 of whom opened a piece, and 28 grid visits, 24 of whom did.
 
 ### What we are shipping
 
@@ -53,7 +53,7 @@ A variation shipped only above a 95% chance to beat today's page, with the 95% i
 | EXP-004 Associate | Sent a message | Silent, 0 of 9 | Speaks, 5 of 14 | Inconclusive. Under 50 a side, and the silent side is under 5 messages. The button stays quiet |
 | EXP-005 Phone bar | Added the piece | Return, 1 of 5 | Adds, 1 of 2 | Inconclusive. Under 50 a side. The bar still scrolls back |
 
-The event log through noon kept an even homepage split: 25 rail visits, 16 of whom opened a piece, and 28 grid visits, 24 of whom did. Fisher's exact test on that table is p = 0.11. On Flagsmith's larger exposure table it is p = 0.015. The p-value does not change the rule. The cross-check for the other four is in each experiment file. A disclosed run of 40 scripted identities stayed in the QA environment (D-021) and is not this result.
+The event log through noon kept 25 rail visits, 16 of whom opened a piece, and 28 grid visits, 24 of whom did. By 14:29 IST that log showed 27 rail visits, 17 of whom opened a piece, and the same 28 grid visits, 24 of whom did. Fisher's exact test is p = 0.11 on the noon table and p = 0.068 on the later one. On Flagsmith's larger exposure table it is p = 0.015. The p-value does not change the rule. The cross-check for the other four is in each experiment file. A disclosed run of 40 scripted identities stayed in the QA environment (D-021) and is not this result.
 
 ### The problem
 
