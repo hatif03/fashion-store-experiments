@@ -10,7 +10,7 @@ A luxury fashion store built around an interactive clothing rail: a storefront, 
 
 ## The experiment
 
-The public showroom is [stillform-sepia.vercel.app](https://stillform-sepia.vercel.app). Checkout there is a demo: nothing is charged and no personal details are asked. Five Flagsmith experiments ran on it from Friday 27 November and were ended at **13:41 IST on Sunday 29 November 2026**. None of the variations cleared the rule written before the traffic arrived, so each flag now serves today's page. The full numbers are in [D-023](docs/DECISIONS.md) and in each file under [`docs/experiments/`](docs/experiments/). The visit map is [stillform-sepia.vercel.app/live](https://stillform-sepia.vercel.app/live).
+The public showroom is [stillform-sepia.vercel.app](https://stillform-sepia.vercel.app). Checkout there is a demo: nothing is charged and no personal details are asked. Five Flagsmith experiments ran on it from Friday 27 November and were ended at **13:41 IST on Sunday 29 November 2026**. None of the variations cleared the rule written before the traffic arrived, so each flag now serves today's page. The full numbers are in [D-023](docs/DECISIONS.md) and in each file under [`docs/experiments/`](docs/experiments/). The visit map is [stillform-sepia.vercel.app/live](https://stillform-sepia.vercel.app/live). That page carries the five results, the version that shipped, and where the visits came from.
 
 ![STILLFORM share card: the five tests ended on today's page, with the visit map as of 14:29 IST on 29 November 2026](docs/share/stillform-share-card.jpg)
 

@@ -4,6 +4,7 @@ Every change to the store, newest first. Experiment runs and decisions are in `d
 
 ## 2026-11-29
 
+- The live page now tells the five results: what was tested, what Flagsmith decided, which version shipped, and where the visits came from. Both versions of each flag stay open from that page.
 - Refreshed the visit log after the close. Distinct visitors are still 96. The homepage log now has 27 rail visits, 17 of whom opened a piece, beside 28 grid visits, 24 of whom did. The live page says the tests have ended.
 - Rebuilt the share card after the experiments ended. It shows the five decisions and the event log at 13:57 IST: 96 visitors, 18 countries, 53 cities.
 - Ended all five experiments at 13:41 IST. None of the variations cleared the rule, so each flag was set back to today's page: the rail, choose your size, Complete the look shown, the associate silent, and the phone bar scrolling back. The README now leads with the shipped store and a link to each version. See D-023.

@@ -3,27 +3,13 @@ import { Link } from "react-router";
 import { useCatalog } from "@/catalog/CatalogProvider";
 import { productById } from "@/catalog/selectors";
 import { useDocumentTitle } from "@/lib/hooks";
-import { WorldMap, type Ping, type Place } from "./WorldMap";
-
-interface Summary {
-  generated_at: string;
-  first_event_at: string | null;
-  totals: { visitors: number; sessions: number; page_views: number; product_views: number; adds: number; orders: number; demo_revenue: number; associate_messages: number; countries: number; cities: number };
-  funnel: { step: string; event: string; visitors: number }[];
-  countries: { code: string; visitors: number }[];
-  places: (Place & { last_seen: string })[];
-  recent: { event: string; city: string | null; country: string | null; lat: number | null; lon: number | null; product_id: string | null; created_at: string }[];
-  sources: { source: string; visitors: number }[];
-  devices: { device: string; visitors: number }[];
-  variants: { variant: string; visitors: number; viewers: number; adders: number }[];
-  experiments: { flag: string; variant: string; visitors: number; viewers: number; views: number; adders: number; repliers: number }[];
-  products: { product_id: string; viewers: number; adders: number }[];
-  hourly: { hour: string; visitors: number }[];
-}
+import { HackathonRecord } from "./HackathonRecord";
+import { sourceLabel } from "./traffic";
+import { useSummary, type Summary } from "./useSummary";
+import { WorldMap, type Ping } from "./WorldMap";
 
 type Recent = Summary["recent"][number];
 
-const POLL_MS = 15_000;
 const regionNames = new Intl.DisplayNames(["en"], { type: "region" });
 const countryName = (code: string | null) => {
   if (!code) return null;
@@ -35,37 +21,6 @@ const countryName = (code: string | null) => {
 };
 const recentKey = (entry: Recent) => `${entry.created_at}|${entry.event}|${entry.city}|${entry.product_id}`;
 const reducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-function useSummary(hours: number | null) {
-  const [summary, setSummary] = React.useState<Summary | null>(null);
-  const [failed, setFailed] = React.useState(false);
-  React.useEffect(() => {
-    let cancelled = false;
-    const load = async () => {
-      if (document.visibilityState !== "visible") return;
-      try {
-        const response = await fetch(`/api/stats${hours ? `?hours=${hours}` : ""}`);
-        if (!response.ok) throw new Error(String(response.status));
-        const next = (await response.json()) as Summary;
-        if (!cancelled) {
-          setSummary(next);
-          setFailed(false);
-        }
-      } catch {
-        if (!cancelled) setFailed(true);
-      }
-    };
-    void load();
-    const timer = window.setInterval(load, POLL_MS);
-    document.addEventListener("visibilitychange", load);
-    return () => {
-      cancelled = true;
-      window.clearInterval(timer);
-      document.removeEventListener("visibilitychange", load);
-    };
-  }, [hours]);
-  return { summary, failed };
-}
 
 /** Counts up to the latest value instead of jumping. */
 function CountUp({ value, format = (n: number) => Math.round(n).toLocaleString("en-US") }: { value: number; format?: (n: number) => string }) {
@@ -217,7 +172,7 @@ export default function LivePage() {
             <h1 className="type-wide mt-4 text-balance text-[clamp(2.4rem,5vw,4.75rem)] font-extralight leading-[0.98] tracking-[-0.03em]">Who is in the store.</h1>
           </div>
           <p className="max-w-[48ch] self-end text-[14px] leading-relaxed text-muted-foreground md:col-span-5">
-            Every visit to this showroom{summary?.first_event_at ? ` since ${new Date(summary.first_event_at).toLocaleDateString("en-GB", { day: "numeric", month: "long" })}` : ""}, from real people who found it on public forums. Counted from the store's own anonymous event log and refreshed every few seconds.
+            Every visit to this showroom{summary?.first_event_at ? ` since ${new Date(summary.first_event_at).toLocaleDateString("en-GB", { day: "numeric", month: "long" })}` : ""}, from people who opened a post or a chat. The five tests, and what shipped, are <a href="#result" className="link-draw text-foreground">written below</a>.
           </p>
         </section>
 
@@ -330,7 +285,7 @@ export default function LivePage() {
             <ul className="flex flex-col gap-2.5 text-[13px]">
               {(summary?.sources ?? []).slice(0, 7).map((entry) => (
                 <li key={entry.source} className="flex justify-between gap-4">
-                  <span className="truncate">{entry.source}</span>
+                  <span className="truncate">{sourceLabel(entry.source)}</span>
                   <span className="tabular text-muted-foreground">{percent(entry.visitors, sourceTotal)}</span>
                 </li>
               ))}
@@ -378,6 +333,8 @@ export default function LivePage() {
             </p>
           </section>
         </div>
+
+        <HackathonRecord />
 
         <footer className="mt-12 flex flex-col gap-3 text-[12px] leading-relaxed text-muted-foreground md:flex-row md:justify-between">
           <p className="max-w-[80ch]">
