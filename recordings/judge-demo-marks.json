@@ -1,0 +1,54 @@
+[
+  {
+    "t": 0,
+    "label": "open"
+  },
+  {
+    "t": 7.4,
+    "label": "Five tests"
+  },
+  {
+    "t": 15.5,
+    "label": "What shipped"
+  },
+  {
+    "t": 34.7,
+    "label": "The other homepage"
+  },
+  {
+    "t": 45.5,
+    "label": "Size · shipped"
+  },
+  {
+    "t": 53.3,
+    "label": "Size · the variation"
+  },
+  {
+    "t": 59.8,
+    "label": "Complete the look · shipped"
+  },
+  {
+    "t": 66.5,
+    "label": "Complete the look · the variation"
+  },
+  {
+    "t": 74.6,
+    "label": "Associate · shipped"
+  },
+  {
+    "t": 80.1,
+    "label": "Associate · the variation"
+  },
+  {
+    "t": 87.4,
+    "label": "Phone"
+  },
+  {
+    "t": 99.1,
+    "label": "Who is in the store"
+  },
+  {
+    "t": 172.6,
+    "label": "done"
+  }
+]

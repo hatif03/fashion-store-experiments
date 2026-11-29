@@ -21,7 +21,7 @@ Enter **Track 1 only**. Leave Track 2, Track 3, and Track 4 blank.
 
 - [ ] **Title.** STILLFORM
 - [ ] **Track.** Track 1, Test Something Real.
-- [ ] **Demo video.** Under 3 minutes, on YouTube or Loom, public or unlisted. Record it with `?internal=1`. Show the shipped store, then the rail and the grid from the README links, then one product-page pair (the size, or Complete the look), then say the result in one sentence: the grid's chance was 96.3% and the interval crossed zero, so today's page stayed. This is what the project is opened by.
+- [ ] **Demo video.** Under 3 minutes, on YouTube or Loom, public or unlisted. The silent cut is `recordings/stillform-judges.mp4` (2:54). It was recorded with `?internal=1`. It holds on every version, then the live log after the numbers have loaded, then each decision. Read `docs/DEMO-SCRIPT.md` over it in your own voice, then upload that. The line to land is: the grid's chance was 96.3% and the interval crossed zero, so the rail stayed. This is what the project is opened by.
 - [ ] **GitHub.** https://github.com/hatif03/fashion-store-experiments — public. The README has to be on `main` before a judge opens it. The write-up is local until it is pushed.
 - [ ] **Live demo.** https://stillform-sepia.vercel.app
 - [ ] **What you built.** Paste the paragraph below.
