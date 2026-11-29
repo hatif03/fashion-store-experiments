@@ -2,39 +2,16 @@
 
 Toggle Wars, Track 1. The form is https://www.wemakedevs.org/hackathons/flagsmith/submit. Submissions close at **20:00 IST on Sunday 29 November 2026**.
 
-All five experiments stay open until **12:00 IST on Sunday 29 November** (D-022). Flagsmith has no end clock. Nothing is rolled out before that hour. The Saturday 20:43 IST scorecard had 44 people on the grid and 70 on the rail, and the chance-to-win was blank. That is not a winner.
+The experiments are ended. All five were read at 13:36 IST and completed at 13:41 IST on the control (D-023). The live site is the shipped store. The README has a separate link for every version.
 
-## Tonight, while the test is open
+## Already done
 
-- [ ] Post the card at `docs/share/stillform-share-card.jpg`. It is the event log at 00:48 IST on Sunday 29 November: a map of the visits, then 81 visitors, 36 who opened a piece, 17 who added one, 11 who started checkout, and 8 demo orders, across 13 countries and 43 cities.
-- [ ] Put the channel link in the caption, not a second homepage link. The card already shows the bare address.
-- [ ] Do not name the versions. Do not say which side is ahead.
-- [ ] Open the live site only with `?internal=1`.
-- [ ] Add a row to `docs/TRAFFIC.md` for each post.
-
-| Place | Caption link |
-| --- | --- |
-| WeMakeDevs Discord | https://stillform-sepia.vercel.app/?utm_source=wemakedevs&utm_medium=chat&utm_campaign=togglewars |
-| Flagsmith Discord | https://stillform-sepia.vercel.app/?utm_source=flagsmith&utm_medium=chat&utm_campaign=togglewars |
-| X | https://stillform-sepia.vercel.app/?utm_source=x&utm_medium=post&utm_campaign=togglewars |
-| LinkedIn | https://stillform-sepia.vercel.app/?utm_source=linkedin&utm_medium=post&utm_campaign=togglewars |
-| A new place | `https://stillform-sepia.vercel.app/?utm_source=PLACE&utm_medium=post&utm_campaign=togglewars` |
-
-A caption that can sit under the card:
-
-> STILLFORM is a small demo clothing store, and an experiment on it is still open. Pull a piece down on the homepage. Checkout charges nothing. The page can differ slightly from someone else's. It closes to new results at 12:00 IST today.
-
-## At 12:00 IST, read and ship
-
-The hackathon's fourth step is to roll the winner out on the same flag. Shipping means ending the experiment and setting that flag to the version the decision rule keeps. A version ships only when its chance to beat control is above 95% and the 95% interval is clear of zero. Below 5%, the control is confirmed. In between, the result is inconclusive and today's behaviour stays. A guardrail that gets worse blocks a winner. A sample-ratio warning means the numbers are not a result.
-
-- [ ] Refresh the five production scorecards. Experiments 790, 854, 855, 856, 857.
-- [ ] For each one, record identities per version, the deciding metric, the chance to beat control, the interval, and whether a sample-ratio figure appeared.
-- [ ] Cross-check the same counts. Occurrence metrics use Fisher's exact test. Pieces viewed per visitor uses a Mann–Whitney test. The p-value sits beside Flagsmith's interval and does not change the rule.
-- [ ] End each experiment in Flagsmith.
-- [ ] Set the flag to the version that stays. That is the rollout, including when the control stays.
-- [ ] Write the result and the decision in each experiment file, in `docs/DECISIONS.md`, and in `CHANGELOG.md`.
-- [ ] Save up to three screenshots of the Flagsmith results. JPG, PNG, WebP, GIF, or AVIF, 5 MB each. The form has one upload field for Track 1.
+- [x] Refresh the five production scorecards. Experiments 790, 854, 855, 856, 857. Read at 13:36 IST.
+- [x] Record identities, the deciding metric, the chance, the interval, and the sample-ratio figure. Written in each experiment file and in D-023.
+- [x] Cross-check. Fisher's exact test for the occurrence metrics, Mann–Whitney for pieces viewed per visitor. The p-value did not change the rule.
+- [x] End each experiment in Flagsmith, production and QA, with `rollout_decision: control`.
+- [x] Confirm the flags serve the control. `homepage_merchandising` is `rail`, `size_suggestion` is `choose`, `complete_the_look` is `shown`, `associate_greeting` is `silent`, `buy_bar` is `return`. Each came back `STATIC`.
+- [x] Write the result in the README, the experiment files, `docs/DECISIONS.md` and `CHANGELOG.md`.
 
 ## Before 20:00 IST, the form
 
@@ -44,20 +21,42 @@ Enter **Track 1 only**. Leave Track 2, Track 3, and Track 4 blank.
 
 - [ ] **Title.** STILLFORM
 - [ ] **Track.** Track 1, Test Something Real.
-- [ ] **Demo video.** Under 3 minutes, on YouTube or Loom, public or unlisted. Show the store, one flag with two versions, an event landing, and the scorecard. Record it with `?internal=1` and the preview links in the README. This is what the project is opened by.
-- [ ] **GitHub.** https://github.com/hatif03/fashion-store-experiments — public, and the README covers setup and how Flagsmith is used.
+- [ ] **Demo video.** Under 3 minutes, on YouTube or Loom, public or unlisted. Record it with `?internal=1`. Show the shipped store, then the rail and the grid from the README links, then one product-page pair (the size, or Complete the look), then say the result in one sentence: the grid's chance was 96.3% and the interval crossed zero, so today's page stayed. This is what the project is opened by.
+- [ ] **GitHub.** https://github.com/hatif03/fashion-store-experiments — public. The README has to be on `main` before a judge opens it. The write-up is local until it is pushed.
 - [ ] **Live demo.** https://stillform-sepia.vercel.app
-- [ ] **What you built.** A demo clothing store whose expensive page decisions are each behind a flag: the homepage rail, a suggested size, Complete the look, the associate's greeting, and the phone buy bar. The problem those tests answer is written in the reply of 29 November: a shop usually ships those pages by taste, and the pages are the ones closest to a purchase.
+- [ ] **What you built.** Paste the paragraph below.
 - [ ] **Parts of Flagsmith.** Feature flags, Experimentation, Flagsmith CLI, Flagsmith API, Flagsmith Cloud.
+
+What you built:
+
+> A demo clothing store whose page decisions each sat behind a Flagsmith flag: the homepage rail against a grid, a suggested size, Complete the look, the associate's greeting, and the phone buy bar. A shop usually ships those pages by taste. These were split evenly against today's page, on real visits, and decided on the early action each page exists to cause. None of the variations cleared a 95% chance with an interval clear of zero, so the live store is today's page, and both versions of every flag stay open on the preview links in the README.
 
 ### Track 1
 
-- [ ] **Walk-through.** Hypothesis, the two versions, the 50/50 split, the event that decides, and what the noon read showed. Say that a disclosed simulation of 40 identities ran in QA only (D-021) and is not the production result. Say that demo orders are intent, not charges.
-- [ ] **Screenshots.** The Flagsmith scorecards from the noon read.
+- [ ] **Walk-through.** Paste the text below.
+- [ ] **Screenshots.** Up to three images, 5 MB each, JPG, PNG, WebP, GIF or AVIF. The Flagsmith scorecard for the homepage is the one that matters. The other four were under 50 people a side, so a blank decision is the honest picture. The form has one upload field for Track 1.
+
+Walk-through:
+
+> STILLFORM is a demo clothing store. Five decisions a shop usually ships by taste each sat behind one Flagsmith flag, against today's page, split 50/50, on real visits from Friday 27 November to Sunday 29 November 2026.
+>
+> The store we are shipping is today's page on every flag: the interactive rail, no size pre-selected, Complete the look on the page, the associate silent, and the phone bar scrolling back to the sizes. Open https://stillform-sepia.vercel.app/?internal=1 . Both versions of each flag are still available from the preview links in the README. Those links do not enroll a reviewer.
+>
+> The homepage is the experiment to judge. Hypothesis: the interactive rail gets more visitors to open a piece than the same ten pieces as a grid. Deciding event: product_viewed, once per product per visit. At 13:36 IST Flagsmith had 82 rail exposures with 17 product views (21%) and 60 grid exposures with 24 (40%). Chance the grid beats the rail: 96.3%. The 95% interval for the relative lift runs from −9% to +195%, so it includes zero. The rule, written before the traffic, needs both. The grid does not ship. Fisher's exact test is p = 0.015 on that exposure table. The event log through noon kept an even split, 25 rail visits (16 opened a piece) and 28 grid visits (24 opened), and on that table p = 0.11. Flagsmith reported no sample-ratio figure. The result is inconclusive and the rail stays.
+>
+> The other four never reached 50 people a side, so Flagsmith withheld a decision. A suggested size was 5 adds of 22 against 6 of 20. Hiding Complete the look was 35 product views across 24 people against 21 across 18, which is the direction we expected and not a confirmed loss. The associate speaking first was 0 messages of 9 against 5 of 14, and the silent side is under the floor of 5 messages. The phone bar was 1 add of 5 against 1 of 2. Today's behaviour stays on each flag.
+>
+> A scripted run of 40 identities was disclosed and ran in QA only. It is not this result. Demo orders are intent: checkout charges nothing.
 
 ### Feedback
 
-- [ ] What worked, what got in the way, and what you would want next. One honest note is enough: the scorecard stays blank under 50 people per side, and exposures in Flagsmith ran ahead of the visits the event log kept.
+- [ ] Paste the note below.
+
+> What worked was one flag per decision, and a rule written down before anyone looked: ship only above 95% with the interval clear of zero. The CLI and the API created the experiments, read the scorecards, and ended them on the same flags.
+>
+> What got in the way: four of the five tests never reached 50 people a side, so the scorecard stayed blank. On the homepage, Flagsmith counted many more exposures than the visits the event log kept, mostly on the rail, and a 96.3% chance still sat on an interval that crossed zero. The rule held, and the rail stayed.
+>
+> Next I would want the exposure split and the event-log split on the same scorecard, and a sample-ratio check when the control is the unkeyed remainder. Flagsmith skipped that check here, and the homepage split was 82 against 60.
 
 ### After submit
 

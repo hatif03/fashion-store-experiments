@@ -1,6 +1,6 @@
 # EXP-005: The phone buy bar adds
 
-**Status:** running in production (experiment 857, started 05:32 IST, Friday 27 November 2026). QA experiment 849 is also running.
+**Status:** ended, inconclusive. The bar still scrolls back to the sizes. Production experiment 857 was completed at 13:41 IST on Sunday 29 November 2026 with `rollout_decision: control`. The result is [D-023](../DECISIONS.md).
 
 ## Pre-registration
 
@@ -25,7 +25,7 @@ Review without enrolling: `?internal=1&preview.buy_bar=adds` on a phone.
 
 | | QA | Production |
 | --- | --- | --- |
-| Experiment | 849, running | 857, running since 05:32 IST |
+| Experiment | 849, completed on the control | 857, completed 13:41 IST, 29 Nov, on the control |
 | Add-to-bag metric | 827 | 834 |
 | Checkout guardrail | 828 | 835 |
 | Engaged visit | 831 | 838 |
@@ -34,3 +34,20 @@ Review without enrolling: `?internal=1&preview.buy_bar=adds` on a phone.
 ## Bug fixes
 
 **01:45 IST, Saturday 28 November 2026.** The phone bar's "Add to bag" did not change when it was tapped, so a second tap added another copy. It now reads "Added" and ignores another tap for just over a second. One tap is still one piece. The metric is unchanged.
+
+## Results
+
+Scorecard refreshed at 13:36 IST on Sunday 29 November (`as_of` 2026-11-29T08:06:42Z). The deciding metric is `piece_added`, occurrence. Flagsmith showed no decision. This population was expected to stay small: only a phone, and only once the purchase panel has scrolled away.
+
+| Version | Identities | Added the piece |
+| --- | --- | --- |
+| Return, control | 5 | 1 |
+| Adds | 2 | 1 |
+
+Checkout started was 1 against 1. Engaged visits were 0 against 1. Revenue per visitor was $0 against $110.
+
+The event log through noon kept 4 people on return, 1 of whom added the piece, and 2 on adds, 1 of whom did. Fisher's exact test on that table is p = 1.
+
+## Decision
+
+Inconclusive. The bar keeps scrolling back. Experiment 857 was completed at 13:41 IST with `rollout_decision: control`. The flag serves `return`. QA experiment 849 was completed on the control at the same time. A winner was never going to be called from a sample this small, and the pre-registration said so.

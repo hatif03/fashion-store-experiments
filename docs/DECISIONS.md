@@ -2,6 +2,24 @@
 
 Newest first. Each entry says what was decided, why, and what it rules out.
 
+## 2026-11-29
+
+**D-023. All five experiments ended on today's page.** Read at 13:36 IST on Sunday 29 November, about ninety minutes after the noon stop in D-022, and ended at 13:41 IST. The extra hour did not change the outcome. Production experiments 790, 854, 855, 856 and 857 were completed with `rollout_decision: control`. The QA copies 789 and 846 to 849 were completed the same way. Each production flag now serves its control with reason `STATIC`: `rail`, `choose`, `shown`, `silent`, `return`. A new visit is not enrolled. Preview links still show either version without enrolling, and the live site with no preview is the shipped store.
+
+No variation cleared the rule. A version ships only above a 95% chance to beat control with the 95% interval clear of zero. Under 50 identities on a side, or under 5 conversions for an occurrence metric, Flagsmith withholds a decision.
+
+EXP-001 is the one that came close. On `product_viewed`, the rail had 17 of 82 (20.7%) and the grid had 24 of 60 (40.0%). Chance the grid wins: 96.3%. Relative lift +93%, and the 95% interval runs from −9% to +195%, so it includes zero. The grid does not ship. Flagsmith reported no sample-ratio figure; the control is the unkeyed remainder, so that check is skipped, and 82 against 60 is not a clean split. The event log through noon kept 25 rail visits (16 opened a piece) and 28 grid visits (24 opened). Fisher's exact test is p = 0.015 on the Flagsmith table and p = 0.11 on the log. The p-value does not override the interval. Every secondary metric's interval also included zero, or the rail had fewer than 5 orders and Flagsmith showed none.
+
+EXP-002: choose 5 adds of 22, suggested 6 of 20. No decision. Event log 5 of 19 against 6 of 15, Fisher's p = 0.47. Choose stays.
+
+EXP-003: shown 35 product views across 24 people (mean 1.46), hidden 21 across 18 (mean 1.17). No decision. The direction matches the hypothesis and the sample cannot confirm it. Event log means 1.74 against 1.40, Mann–Whitney p = 0.45. The block stays.
+
+EXP-004: silent 0 messages of 9, speaks 5 of 14. No decision. The silent side is under 5 messages, which the pre-registration required on both sides before a winner could be called. Event log 0 of 8 against 5 of 13, Fisher's p = 0.11. The button stays quiet.
+
+EXP-005: return 1 add of 5, adds 1 of 2. No decision, as the pre-registration expected for a phone-only bar. Event log 1 of 4 against 1 of 2, Fisher's p = 1. The bar still scrolls back.
+
+The disclosed QA simulation in D-021 is not part of any of these results. Demo orders are intent: the showroom charges nothing.
+
 ## 2026-11-28
 
 **D-022. All five experiments end at 12:00 IST on Sunday 29 November.** Decided at 20:58 IST on Saturday 28 November, before EXP-001's registered hard stop of 22:00 IST that night. That stop would have ended the homepage test within the hour. EXP-002 to EXP-005 were due to be read at 14:00 IST on Sunday. One stop at Sunday noon leaves Saturday night and Sunday morning for real visits, and leaves the hours until the 20:00 IST submission deadline for the write-up. The scorecard at 20:43 IST had already been read: 44 grid exposures and 70 rail exposures, 18 and 14 product views, chance-to-win blank, sample-ratio figure blank. That snapshot does not decide the experiment. No version of any experiment ships from a read taken before Sunday noon. Hypotheses, splits and deciding metrics are unchanged. Flagsmith has no end clock, so the experiments keep running until they are stopped at that time.

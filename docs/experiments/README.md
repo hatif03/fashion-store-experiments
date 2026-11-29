@@ -4,7 +4,7 @@ Every experiment on STILLFORM runs on Flagsmith Experimentation: a multivariate 
 
 ## Rules
 
-1. **Five features, five flags.** The set is [FOUR-EXPERIMENTS.md](FOUR-EXPERIMENTS.md). EXP-001 is already running. The other four start together, before public posts, and none of them changes the homepage hero. A flag still has only one experiment at a time.
+1. **Five features, five flags.** The set is [FOUR-EXPERIMENTS.md](FOUR-EXPERIMENTS.md). All five have ended (D-023). They ran together, none of them changed the homepage hero, and a flag had only one experiment at a time.
 2. **Pre-register.** Hypothesis, primary metric and direction, secondary metrics, split, run window, stopping rule and decision rule are written here before the experiment starts. They do not change after.
 3. **Direction means "good".** In Flagsmith, a metric's expected direction is the way that counts as better. More product views is `increase`. The hypothesis is where we say which version we expect to win.
 4. **Decision rule.** A treatment ships only if its chance to beat control is above 95% and its credible interval does not cross zero. Below 5%, control is confirmed. In between is inconclusive, and control stays.
@@ -20,8 +20,8 @@ Every experiment on STILLFORM runs on Flagsmith Experimentation: a multivariate 
 
 | Id | Question | Status | Result |
 | --- | --- | --- | --- |
-| [EXP-001](EXP-001-homepage-merchandising.md) | Does the interactive rail get more visitors into products than a static grid? | Running since 04:22 IST, 27 Nov | — |
-| [EXP-002](EXP-002-suggested-size.md) | Does a suggested size get more pieces into the bag? | Running (854) | 05:32 IST, 27 Nov |
-| [EXP-003](EXP-003-complete-the-look.md) | Does Complete the look get people to open more pieces? | Running (855) | 05:32 IST, 27 Nov |
-| [EXP-004](EXP-004-associate-greeting.md) | Does the associate starting the conversation get more replies? | Running (856) | 05:32 IST, 27 Nov |
-| [EXP-005](EXP-005-buy-bar.md) | On a phone, does a buy bar that adds the chosen size get more pieces into the bag? | Running (857) | 05:32 IST, 27 Nov |
+| [EXP-001](EXP-001-homepage-merchandising.md) | Does the interactive rail get more visitors into products than a static grid? | Ended 13:41 IST, 29 Nov | Inconclusive. Rail stays. Grid was 96.3% and the interval crossed zero |
+| [EXP-002](EXP-002-suggested-size.md) | Does a suggested size get more pieces into the bag? | Ended (854) | Inconclusive. Choose stays. 22 and 20 people |
+| [EXP-003](EXP-003-complete-the-look.md) | Does Complete the look get people to open more pieces? | Ended (855) | Inconclusive. The block stays. 24 and 18 people |
+| [EXP-004](EXP-004-associate-greeting.md) | Does the associate starting the conversation get more replies? | Ended (856) | Inconclusive. Silent stays. 9 and 14 people |
+| [EXP-005](EXP-005-buy-bar.md) | On a phone, does a buy bar that adds the chosen size get more pieces into the bag? | Ended (857) | Inconclusive. The bar still scrolls back. 5 and 2 people |

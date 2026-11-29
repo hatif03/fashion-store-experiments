@@ -1,6 +1,6 @@
 # Five experiments
 
-Built. All five are running in production. EXP-001 started at 04:22 IST. EXP-002 to EXP-005 started at 05:32 IST, Friday 27 November 2026. The homepage hero is unchanged. A scripted run of 40 identities on the afternoon of 27 November went to the QA environment only and is not a result (D-021). Production takes real visits.
+Ended. All five ran in production and were completed at 13:41 IST on Sunday 29 November 2026, each on its control (D-023). EXP-001 started at 04:22 IST. EXP-002 to EXP-005 started at 05:32 IST, Friday 27 November 2026. The homepage hero was not changed. A scripted run of 40 identities on the afternoon of 27 November went to the QA environment only and is not a result (D-021). Production took real visits. None of the variations cleared the decision rule, so the shipped store is today's page on every flag.
 
 Each experiment is one feature, one flag, one primary metric. Five flags can run at once: Flagsmith allows one active experiment per flag, not one per project. The same visitor id is used everywhere, so a person can be in all five. Assignment is independent. That keeps each comparison fair, and it adds noise, which the power section accounts for.
 
@@ -54,13 +54,13 @@ Planning assumption, not a forecast: a few hundred homepage visitors by Sunday 1
 - Guardrails on every experiment: `engaged_visit` should not decrease, `order_placed` sum should not decrease. A winner that fails a guardrail is not shipped.
 - Our browsers stay on `?internal=1`. Reviewers use `?preview=<value>` with that flag.
 - QA first. Production experiments are created only when the code is already deployed, then started. Creating one publishes its split before the start.
-- Read and end all five at 12:00 IST on Sunday 29 November (D-022). EXP-001 was registered to stop at 22:00 IST on Saturday 28 November; that stop was moved before it arrived. EXP-002 to EXP-005 were registered for a Sunday 14:00 read. No snapshot before Sunday noon ships a winner.
+- Read and end all five at 12:00 IST on Sunday 29 November (D-022). EXP-001 was registered to stop at 22:00 IST on Saturday 28 November; that stop was moved before it arrived. EXP-002 to EXP-005 were registered for a Sunday 14:00 read. No snapshot before Sunday noon ships a winner. They were read at 13:36 IST and ended at 13:41 IST, all on the control (D-023).
 - Informational funnel metrics were attached on the afternoon of 27 November, after the starts. They do not change a decision. Flagsmith cannot slice a scorecard by trait, so source and device are read on `/live`.
 - Each result is cross-checked with a frequentist interval on the same counts.
 
 ## EXP-001. Homepage merchandising
 
-Already running since 04:22 IST, Friday 27 November. Full pre-registration: [EXP-001-homepage-merchandising.md](EXP-001-homepage-merchandising.md).
+Ran from 04:22 IST, Friday 27 November, and ended inconclusive on the rail (D-023). Full pre-registration and the result: [EXP-001-homepage-merchandising.md](EXP-001-homepage-merchandising.md).
 
 | | |
 | --- | --- |

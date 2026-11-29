@@ -1,6 +1,6 @@
 # EXP-001: Homepage merchandising, rail vs grid
 
-**Status:** running. This section was filled in at launch and is frozen.
+**Status:** ended, inconclusive. The rail shipped. Production experiment 790 was completed at 13:41 IST on Sunday 29 November 2026 with `rollout_decision: control`. The pre-registration below is the launch record and is unchanged. The result is [D-023](../DECISIONS.md).
 
 ## Question
 
@@ -69,7 +69,7 @@ The showroom is https://stillform-sepia.vercel.app. Open `?internal=1` once in a
 | Environment key | `S7XdcYEJmwHsrATg4CWvgT` | `EtSGzCGxfgVyDbvNSTp8vR` |
 | Feature | `homepage_merchandising` (306276), control `rail`, variation `grid` (option 37513) | Same feature |
 | Metrics | 826 to 832 | 833 to 839, listed in [`../METRICS.md`](../METRICS.md#flagsmith-metrics) |
-| Experiment | 789, running since 03:02 IST, 27 Nov, for verification | 790, running since 04:22 IST, 27 Nov |
+| Experiment | 789, completed on the control at the same time as production | 790, completed 13:41 IST, 29 Nov, `rollout_decision: control` |
 
 Environment keys are public by design: they ship in the browser bundle and only read flags.
 
@@ -98,11 +98,27 @@ Snapshots every ~6 hours: identities per version, primary metric per version, ch
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | Fri 27 Nov, 04:22 | — | — | — | — | — | — | Started. Excluded visitor `1ff52a21-8c37-483f-bd3b-8a4636188964` (our browser, before the start, no exposure). |
 | Sat 28 Nov, 20:43 | 70 | 44 | 14/70 | 18/44 | blank | blank | Flagsmith exposures. The event log's kept visits were 21 rail and 20 grid. Grid is under the floor of 50. Not a decision. D-022 then moved the end to Sun 29 Nov, 12:00 IST. |
+| Sun 29 Nov, 13:36 | 82 | 60 | 17/82 | 24/60 | 96.3% | blank | The read. Both sides are past 50 identities and 5 conversions. The 95% interval for the relative lift is −9% to +195%, so it includes zero. Not a ship. Ended at 13:41 IST on the rail. |
 
 ## Results
 
-To be written when the experiment ends: lift, 95% credible interval, chance to beat control for every metric, the frequentist cross-check, and what we did.
+Scorecard refreshed at 13:36 IST on Sunday 29 November (`as_of` 2026-11-29T08:06:06Z), about ninety minutes after the registered noon stop. The extra window is in these counts. It does not change the decision.
+
+The deciding metric is `product_viewed`, occurrence.
+
+| Version | Identities | Opened a piece | Rate |
+| --- | --- | --- | --- |
+| Rail, control | 82 | 17 | 20.7% |
+| Grid | 60 | 24 | 40.0% |
+
+Chance the grid beats the rail: 96.3%. Relative lift: +93%. The 95% credible interval for that lift runs from −9% to +195%. Flagsmith reported no sample-ratio figure. The split is 82 against 60. When the control is the unkeyed remainder, Flagsmith skips that check, so a missing figure is not a clean split.
+
+Every other metric on the same 82 and 60 people also failed the rule. Add to bag was 11 against 8 (chance 49%). Checkout started was 7 against 6 (chance 61%). Engaged visits were 24 against 26 (chance 92%). Revenue per visitor was $595 against $830 (chance 71%). Product views as a count were 29 against 40 (chance 89%). Each of those intervals includes zero. Orders as an occurrence were 2 against 6, and Flagsmith showed no interval because the rail had fewer than 5 orders.
+
+The event log, through 12:00 IST, kept the visits that stayed: 25 on the rail, 16 of whom opened a piece, and 28 on the grid, 24 of whom did. Converters are close to the scorecard (16 and 24 against 17 and 24). The extra Flagsmith identities are exposures that did not remain as a kept visit, mostly on the rail, which pulls the rail rate down.
+
+Fisher's exact test on the Flagsmith table (24 of 60 against 17 of 82) is p = 0.015. On the event-log table (24 of 28 against 16 of 25) it is p = 0.11. The p-value sits beside the interval and does not change the rule.
 
 ## Decision
 
-To be written.
+Inconclusive. The chance is above 95% and the interval includes zero, so the grid does not ship. The rail stays. Experiment 790 was completed at 13:41 IST with `rollout_decision: control`. The production flag now serves `rail` with reason `STATIC`. QA experiment 789 was completed on the control at the same time. The QA simulation in D-021 is not part of this result.

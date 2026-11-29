@@ -1,6 +1,6 @@
 # EXP-003: Complete the look
 
-**Status:** running in production (experiment 855, started 05:32 IST, Friday 27 November 2026). QA experiment 847 is also running.
+**Status:** ended, inconclusive. The companion block stayed. Production experiment 855 was completed at 13:41 IST on Sunday 29 November 2026 with `rollout_decision: control`. The result is [D-023](../DECISIONS.md).
 
 ## Pre-registration
 
@@ -25,8 +25,25 @@ Review without enrolling: `?internal=1&preview.complete_the_look=hidden`.
 
 | | QA | Production |
 | --- | --- | --- |
-| Experiment | 847, running | 855, running since 05:32 IST |
+| Experiment | 847, completed on the control | 855, completed 13:41 IST, 29 Nov, on the control |
 | Products viewed per visitor | 832 | 839 |
 | Add-to-bag guardrail | 827 | 834 |
 | Engaged visit | 831 | 838 |
 | Revenue per visitor | 830 | 837 |
+
+## Results
+
+Scorecard refreshed at 13:36 IST on Sunday 29 November (`as_of` 2026-11-29T08:06:24Z). The deciding metric is `product_viewed`, counted per person. Flagsmith showed no decision, because neither side reached 50 identities.
+
+| Version | Identities | Product views | Mean |
+| --- | --- | --- | --- |
+| Shown, control | 24 | 35 | 1.46 |
+| Hidden | 18 | 21 | 1.17 |
+
+Adds were 6 against 5. Engaged visits were 13 against 12. Revenue per visitor was $405 against $635. The direction matches the hypothesis: hiding the block goes with fewer pieces opened. The sample cannot decide it, so this is not a confirmed loss.
+
+The event log through noon kept 19 people on shown, with 33 product views (mean 1.74), and 15 on hidden, with 21 views (mean 1.40). A Mann–Whitney test on the per-person counts is p = 0.45. The p-value does not change the rule.
+
+## Decision
+
+Inconclusive. The block stays. Experiment 855 was completed at 13:41 IST with `rollout_decision: control`. The flag serves `shown`. QA experiment 847 was completed on the control at the same time.

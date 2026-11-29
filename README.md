@@ -5,16 +5,55 @@ A luxury fashion store built around an interactive clothing rail: a storefront, 
 - **Set up your own store:** [`docs/SETUP.md`](docs/SETUP.md) (`npm run setup` guides you; about 20 minutes, no code changes)
 - **Deploy your store, or the backend-free showroom:** [`docs/DEPLOY.md`](docs/DEPLOY.md)
 - **How the backend works:** [`docs/BACKEND.md`](docs/BACKEND.md) (schema, security rules, functions, checkout protection)
-- **Experiments (Toggle Wars):** the five running tests are below. The plan, pre-registrations, metrics and decisions are in [`docs/HACKATHON-PLAN.md`](docs/HACKATHON-PLAN.md), [`docs/experiments/`](docs/experiments/), [`docs/METRICS.md`](docs/METRICS.md) and [`docs/DECISIONS.md`](docs/DECISIONS.md)
+- **Experiments (Toggle Wars):** the five tests have ended. What shipped, and how to open each version, is below. The plan, pre-registrations, results and decisions are in [`docs/HACKATHON-PLAN.md`](docs/HACKATHON-PLAN.md), [`docs/experiments/`](docs/experiments/), [`docs/METRICS.md`](docs/METRICS.md) and [`docs/DECISIONS.md`](docs/DECISIONS.md)
 - **Screenshots:** [`docs/screenshots/`](docs/screenshots/) (storefront) and [`docs/screenshots/phase-2/`](docs/screenshots/phase-2/) (dashboard, checkout)
 
 ## The experiment
 
-The public showroom is [stillform-sepia.vercel.app](https://stillform-sepia.vercel.app). Checkout there is a demo: nothing is charged and no personal details are asked. Five Flagsmith experiments are running on it. They end at **12:00 IST on Sunday 29 November 2026**. The visit map is [stillform-sepia.vercel.app/live](https://stillform-sepia.vercel.app/live).
+The public showroom is [stillform-sepia.vercel.app](https://stillform-sepia.vercel.app). Checkout there is a demo: nothing is charged and no personal details are asked. Five Flagsmith experiments ran on it from Friday 27 November and were ended at **13:41 IST on Sunday 29 November 2026**. None of the variations cleared the rule written before the traffic arrived, so each flag now serves today's page. The full numbers are in [D-023](docs/DECISIONS.md) and in each file under [`docs/experiments/`](docs/experiments/). The visit map is [stillform-sepia.vercel.app/live](https://stillform-sepia.vercel.app/live).
 
-![STILLFORM share card: a map of visits and the path from a visit to a demo order, as of 00:48 IST on 29 November 2026](docs/share/stillform-share-card.jpg)
+![STILLFORM share card: the five tests ended on today's page, with the visit map as of 13:57 IST on 29 November 2026](docs/share/stillform-share-card.jpg)
 
-The card is a snapshot of the event log at 00:48 IST that morning: 81 visitors, 13 countries, 43 cities, then 36 people who opened a piece, 17 who added one, 11 who started checkout, and 8 demo orders. It does not say which version anyone saw. The live page has the numbers after that hour.
+The card is the close. Each flag stayed on today's page. On the homepage the grid opened a piece for 24 of 60 people and the rail for 17 of 82. The chance the grid was ahead was 96.3%, and the interval crossed zero, so the rail stayed. Under the map is the event log at 13:57 IST: 96 visitors, 18 countries and 53 cities, then 44 who opened a piece, 20 who added one, 14 who started checkout, and 9 demo orders.
+
+### What we are shipping
+
+The store with no preview parameters is the version we are shipping. It is today's page on every flag: the interactive rail, no size pre-selected, Complete the look on the page, the associate silent, and the phone bar scrolling back to the sizes.
+
+Open it with `?internal=1` so a review click stays out of the event log. The experiments are already ended, so a new visit is not enrolled.
+
+Each version is still available on its own. A `preview` parameter shows that version in this browser and does not enroll anyone. The other flags stay on the shipped value, so one link changes one thing.
+
+| What you are looking at | Link |
+| --- | --- |
+| **Shipped store** | https://stillform-sepia.vercel.app/?internal=1 |
+| Homepage, the rail (shipped) | https://stillform-sepia.vercel.app/?internal=1&preview=rail |
+| Homepage, the grid | https://stillform-sepia.vercel.app/?internal=1&preview=grid |
+| Size, choose your own (shipped) | https://stillform-sepia.vercel.app/products/heavyweight-tee?internal=1&preview.size_suggestion=choose |
+| Size, a suggestion | https://stillform-sepia.vercel.app/products/heavyweight-tee?internal=1&preview.size_suggestion=suggested |
+| Complete the look, shown (shipped) | https://stillform-sepia.vercel.app/products/heavyweight-tee?internal=1&preview.complete_the_look=shown |
+| Complete the look, removed | https://stillform-sepia.vercel.app/products/heavyweight-tee?internal=1&preview.complete_the_look=hidden |
+| Associate, silent (shipped) | https://stillform-sepia.vercel.app/products/heavyweight-tee?internal=1&preview.associate_greeting=silent |
+| Associate, speaks first | https://stillform-sepia.vercel.app/products/heavyweight-tee?internal=1&preview.associate_greeting=speaks |
+| Phone bar, scrolls back (shipped) | https://stillform-sepia.vercel.app/products/heavyweight-tee?internal=1&preview.buy_bar=return |
+| Phone bar, adds the chosen size | https://stillform-sepia.vercel.app/products/heavyweight-tee?internal=1&preview.buy_bar=adds |
+| The visit map | https://stillform-sepia.vercel.app/live?internal=1 |
+
+The associate preview opens at once. On the live store it waits 8 seconds, and only on a product page. The phone bar appears on a narrow window, once the purchase panel has scrolled away.
+
+### The result
+
+A variation shipped only above a 95% chance to beat today's page, with the 95% interval clear of zero. Below 5%, today's page would have been confirmed. In between, the result is inconclusive and today's page stays. Under 50 people on a side, or under 5 conversions for an occurrence metric, Flagsmith withholds a decision. The scorecard below was refreshed at 13:36 IST, about ninety minutes after the registered noon stop. That extra time did not clear the homepage interval, and the other four were still under the floor. The experiments were ended at 13:41 IST with `rollout_decision: control`.
+
+| | Deciding event | Flagsmith, control | Flagsmith, variation | What the rule said |
+| --- | --- | --- | --- | --- |
+| EXP-001 Homepage | Opened a piece | Rail 17 of 82 (21%) | Grid 24 of 60 (40%). Chance 96.3%. Interval for the relative lift −9% to +195% | Inconclusive. The chance clears 95% and the interval includes zero, so the grid stays off the site |
+| EXP-002 Size | Added the piece | Choose 5 of 22 | Suggested 6 of 20 | Inconclusive. Under 50 a side. Choose stays |
+| EXP-003 Complete the look | Pieces opened | Shown, 35 views across 24 people (1.46) | Hidden, 21 views across 18 people (1.17) | Inconclusive. Under 50 a side. The block stays |
+| EXP-004 Associate | Sent a message | Silent, 0 of 9 | Speaks, 5 of 14 | Inconclusive. Under 50 a side, and the silent side is under 5 messages. The button stays quiet |
+| EXP-005 Phone bar | Added the piece | Return, 1 of 5 | Adds, 1 of 2 | Inconclusive. Under 50 a side. The bar still scrolls back |
+
+The event log through noon kept an even homepage split: 25 rail visits, 16 of whom opened a piece, and 28 grid visits, 24 of whom did. Fisher's exact test on that table is p = 0.11. On Flagsmith's larger exposure table it is p = 0.015. The p-value does not change the rule. The cross-check for the other four is in each experiment file. A disclosed run of 40 scripted identities stayed in the QA environment (D-021) and is not this result.
 
 ### The problem
 
@@ -22,7 +61,7 @@ A clothing store decides its most expensive pages by taste. The homepage is the 
 
 The way to answer it is a controlled test. Today's page is the control. One change is the variation. Visitors are split at random, over the same days, and the metric is named before anyone looks. A homepage, a collection layout, a product page, an add-to-bag control, and a block that might be better removed are the pages closest to a purchase, which is where a test of this length can still see something. Revenue per visitor is the number a real shop would use. This checkout charges nothing, so an order is intent, and one coat would swing a sum. Each test therefore decides on the early action that page exists to cause. Orders stay on the scorecard as a guardrail.
 
-STILLFORM is that store, built so the decision can be run rather than debated. Each choice sits behind its own Flagsmith flag. The flag's own value is today's behaviour. One variation key is the change. Everyone who reaches that part of the page is enrolled, split evenly. A version ships only when its chance to beat the control is above 95% and the 95% interval is clear of zero. Below 5%, today's behaviour is confirmed. In between, the result is inconclusive and today's behaviour stays. At noon on Sunday the experiments end, and each flag is set to the version that rule keeps.
+STILLFORM is that store, built so the decision can be run rather than debated. Each choice sat behind its own Flagsmith flag. The flag's own value is today's behaviour. One variation key was the change. Everyone who reached that part of the page was enrolled, split evenly. A version ships only when its chance to beat the control is above 95% and the 95% interval is clear of zero. Below 5%, today's behaviour is confirmed. In between, the result is inconclusive and today's behaviour stays. At 13:41 IST on Sunday 29 November the experiments were ended, and each flag was set back to today's page, because no variation cleared that rule.
 
 ### What each test is for
 
@@ -38,22 +77,9 @@ The full pre-registration for each one is in [`docs/experiments/`](docs/experime
 
 EXP-001 started at 04:22 IST on Friday 27 November. The other four started at 05:32 IST the same morning. The homepage hero is the same as it was at the start of EXP-001. A person can be in more than one test. The assignments are independent, and each flag changes one element, so a homepage result is not blamed on a size default.
 
-### Look, or send someone
+### The links that were posted
 
-**If you are reviewing,** open `?internal=1` once. That browser stays out of the result until `?internal=0`. A visit with no parameters is a participant.
-
-| What | Link |
-| --- | --- |
-| Mark this browser | https://stillform-sepia.vercel.app/?internal=1 |
-| The rail | https://stillform-sepia.vercel.app/?internal=1&preview=rail |
-| The grid | https://stillform-sepia.vercel.app/?internal=1&preview=grid |
-| A suggested size | https://stillform-sepia.vercel.app/products/heavyweight-tee?internal=1&preview.size_suggestion=suggested |
-| Complete the look removed | https://stillform-sepia.vercel.app/products/heavyweight-tee?internal=1&preview.complete_the_look=hidden |
-| The associate speaks | https://stillform-sepia.vercel.app/products/heavyweight-tee?internal=1&preview.associate_greeting=speaks |
-| The phone bar adds | https://stillform-sepia.vercel.app/products/heavyweight-tee?internal=1&preview.buy_bar=adds |
-| The live map | https://stillform-sepia.vercel.app/live?internal=1 |
-
-**If you are sending visitors,** link to the homepage, never a product page, and don't describe the versions. Each channel has its own link. The posting notes are in [`docs/TRAFFIC.md`](docs/TRAFFIC.md).
+The experiments have ended, so a new visitor now sees the shipped store. While they were open, each channel linked to the homepage and did not name the versions. The notes are in [`docs/TRAFFIC.md`](docs/TRAFFIC.md).
 
 | Channel | Link |
 | --- | --- |

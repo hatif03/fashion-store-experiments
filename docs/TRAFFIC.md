@@ -1,8 +1,10 @@
 # Traffic
 
-Real visits to the homepage of https://stillform-sepia.vercel.app. A visitor who lands on a product page never enters EXP-001, so every public link points at `/`.
+The experiments ended at 13:41 IST on Sunday 29 November 2026. A new visitor now sees the shipped store, which is today's page on every flag. The links below are the ones that were posted while the tests were open. Reviewers still use `?internal=1`, and the README has a link for each version.
 
-Posts say it is a demo clothing store running an experiment. They do not say what the two versions are, and they do not ask anyone to refresh until the page changes. Mark your own browser with `?internal=1` before you click any of these, including to test them.
+Real visits went to the homepage of https://stillform-sepia.vercel.app. A visitor who landed on a product page never entered EXP-001, so every public link pointed at `/`.
+
+Posts said it was a demo clothing store running an experiment. They did not say what the two versions were. Mark your own browser with `?internal=1` before you click any of these.
 
 ## Reviewers
 
@@ -36,7 +38,7 @@ One link per channel, so the live page can show where people came from. Add a ro
 | daily.dev | Sat, submit the dev.to post | https://stillform-sepia.vercel.app/?utm_source=dailydev&utm_medium=post&utm_campaign=togglewars |
 | Show HN | Sat, about 19:30 IST | https://stillform-sepia.vercel.app/?utm_source=hackernews&utm_medium=post&utm_campaign=togglewars |
 
-A second pass on Sunday morning, before the experiments end at 12:00 IST, on X and the two Discords, can point at the live map as well as the store: https://stillform-sepia.vercel.app/live
+A second pass on Sunday morning, before noon, could point at the live map as well as the store: https://stillform-sepia.vercel.app/live. That window has closed.
 
 ## Where a visit actually comes from
 

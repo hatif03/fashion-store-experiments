@@ -4,7 +4,9 @@ Every change to the store, newest first. Experiment runs and decisions are in `d
 
 ## 2026-11-29
 
-- Described the five running Flagsmith experiments, and the problem they answer, in the README, with the visit card from 00:48 IST.
+- Rebuilt the share card after the experiments ended. It shows the five decisions and the event log at 13:57 IST: 96 visitors, 18 countries, 53 cities.
+- Ended all five experiments at 13:41 IST. None of the variations cleared the rule, so each flag was set back to today's page: the rail, choose your size, Complete the look shown, the associate silent, and the phone bar scrolling back. The README now leads with the shipped store and a link to each version. See D-023.
+- Described the five Flagsmith experiments, and the problem they answer, in the README, with the visit card from 00:48 IST.
 
 ## 2026-11-28
 
