@@ -55,6 +55,38 @@ A variation shipped only above a 95% chance to beat today's page, with the 95% i
 
 The event log through noon kept 25 rail visits, 16 of whom opened a piece, and 28 grid visits, 24 of whom did. By 14:29 IST that log showed 27 rail visits, 17 of whom opened a piece, and the same 28 grid visits, 24 of whom did. Fisher's exact test is p = 0.11 on the noon table and p = 0.068 on the later one. On Flagsmith's larger exposure table it is p = 0.015. The p-value does not change the rule. The cross-check for the other four is in each experiment file. A disclosed run of 40 scripted identities stayed in the QA environment (D-021) and is not this result.
 
+### How the visits arrived
+
+The visits are people who opened a post or a message. Each one pointed at the homepage, so a visit could enter the homepage test, and none of them named the two versions. The source on the link is what [`/live`](https://stillform-sepia.vercel.app/live?internal=1) counts. The mid-run lines that say 81 visitors are the hour the post was written. The log at 14:29 IST is 96 visitors. The decision stays the Flagsmith scorecard above.
+
+**X, 27 November.** The first post. It asks someone to pull a piece down off the rail, and it tags Flagsmith and WeMakeDevs.
+
+![First post on X, 27 November, asking people to pull a piece down](public/traffic/x-first-post.jpg)
+
+**r/RoastMyWebsite.** A request for a roast of the first ten seconds, and for one piece someone would actually consider. The link is tagged `reddit-roast`.
+
+![Reddit post in r/RoastMyWebsite](public/traffic/reddit-roast.jpg)
+
+**r/SideProject, the first try.** The post explained the rail and the demo checkout. Reddit's filter removed it. A later post in the same community stayed up.
+
+![Reddit post in r/SideProject that the filter removed](public/traffic/reddit-side-project-removed.jpg)
+
+**WhatsApp.** A message asking for thirty seconds and one piece on the homepage. The link is `tinyurl.com/whatsapp-stillform`. WhatsApp is the largest tagged source on the live page.
+
+![WhatsApp message asking someone to open the store](public/traffic/whatsapp.jpg)
+
+**Discord, Sunday morning.** Posted in Flagsmith's built-with-flagsmith channel, with the count at 81 visitors. The link is tagged `discord`.
+
+![Discord message in the Flagsmith channel](public/traffic/discord.jpg)
+
+**X, Sunday.** The same update, with the share card from that hour.
+
+![X update with the weekend share card](public/traffic/x-update.jpg)
+
+**r/SideProject, the post that stayed up.** The same numbers, and the observation that the homepage layout changed whether people opened a piece. The link is tagged `reddit`.
+
+![Reddit post in r/SideProject about the weekend's visitors](public/traffic/reddit-side-project.jpg)
+
 ### The problem
 
 A clothing store decides its most expensive pages by taste. The homepage is the first impression, and a change there reaches every page after it. The product page is the sales conversation: the photograph, the size, the pairing, the person who helps, and the button that puts the piece in the bag. Each of those either helps the conversation or gets in the way. The usual way to settle the argument is a redesign, shipped to everyone at once. Several changes go out together, so when the numbers move, nobody can say which change did it.

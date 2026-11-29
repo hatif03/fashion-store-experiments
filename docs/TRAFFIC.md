@@ -61,3 +61,10 @@ A QA simulation already ran on the afternoon of 27 November, before the public p
 
 | Posted (IST) | Channel | `utm_source` | Link to post | Visits after 24 h | Notes |
 | --- | --- | --- | --- | --- | --- |
+| 27 Nov | X | `x` | First post, screenshot in the README | Counted on `/live`, not per post | Asks someone to pull a piece down. Does not name the versions. Tags @GetFlagsmith and @WeMakeDevs |
+| 27–29 Nov | r/RoastMyWebsite | `reddit-roast` | https://www.reddit.com/r/RoastMyWebsite/comments/1y70y3w/roast_my_demo_clothing_store_would_you_even_open/ | Counted on `/live`, not per post | Asks for a first-ten-seconds roast and one piece someone would consider |
+| 27–29 Nov | r/SideProject | `reddit` | https://www.reddit.com/r/SideProject/comments/1y6qau5/i_had_never_run_an_ab_test_so_i_built_a_demo/ | Counted on `/live`, not per post | Reddit's filter removed this one |
+| 27–29 Nov | WhatsApp | `whatsapp` | tinyurl.com/whatsapp-stillform | Counted on `/live`, not per post | A message asking for thirty seconds and one piece. Largest tagged source |
+| 29 Nov, 01:13 | Discord, built-with-flagsmith | `discord` | Screenshot in the README | Counted on `/live`, not per post | Update at 81 visitors. The link is tagged discord |
+| 29 Nov | X | `x` | https://x.com/haatiff/status/2126760300770984318 | Counted on `/live`, not per post | Update at 81 visitors, with the share card from that hour |
+| 29 Nov | r/SideProject | `reddit` | https://www.reddit.com/r/SideProject/comments/1y7ul7z/81_people_from_13_countries_tried_my_fake/ | Counted on `/live`, not per post | The post that stayed up |
